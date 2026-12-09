@@ -46,9 +46,16 @@ export function Hotspot({ active, onClick, children, label, className = '' }: {
   )
 }
 
-/** Barra inferior: passo atual, legenda e controles. */
-export function StepBar({ ctl, extra }: { ctl: DemoController; extra?: ReactNode }) {
+/** Ação que substitui o "Próximo" enquanto o passo pede outra coisa (ex.: enviar a mensagem). */
+export interface StepAction { label: string; onClick?: () => void; disabled?: boolean }
+
+/**
+ * Barra inferior: passo atual, legenda e controles.
+ * `action` troca o botão principal; `hintNext` põe o ponto laranja no "Próximo".
+ */
+export function StepBar({ ctl, extra, action, hintNext = false }: { ctl: DemoController; extra?: ReactNode; action?: StepAction; hintNext?: boolean }) {
   const { index, step, total, isFirst, isLast, next, back, restart } = ctl
+  const main = `${s.ctl} ${s.ctlMain} cond`
   return (
     <div className={s.bar}>
       <div className={s.bar__text} aria-live="polite">
@@ -63,9 +70,13 @@ export function StepBar({ ctl, extra }: { ctl: DemoController; extra?: ReactNode
       <div className={s.bar__actions}>
         {extra}
         <button type="button" className={`${s.ctl} cond`} onClick={back} disabled={isFirst}>Voltar</button>
-        {isLast
-          ? <button type="button" className={`${s.ctl} ${s.ctlMain} cond`} onClick={restart}>Reiniciar</button>
-          : <button type="button" className={`${s.ctl} ${s.ctlMain} cond`} onClick={next}>Próximo</button>}
+        {action
+          ? <button type="button" className={main} onClick={action.onClick} disabled={action.disabled}>
+              {action.label}{!action.disabled && <PulseDot />}
+            </button>
+          : isLast
+            ? <button type="button" className={main} onClick={restart}>Reiniciar{hintNext && <PulseDot />}</button>
+            : <button type="button" className={main} onClick={next}>Próximo{hintNext && <PulseDot />}</button>}
       </div>
     </div>
   )

@@ -55,6 +55,7 @@ export const caseStudies: CaseStudy[] = [
       '5 agentes especializados com uso de ferramentas, RAG sobre documentos vetorizados, guardrails contra prompt injection, mascaramento de PII e LLM como juiz. Um container por agente, Redis como fila de mensagens e integração ao CRM via API.',
     stack: ['Python', 'LangChain', 'APIs de LLM', 'RAG', 'Redis', 'CRM Kommo API', 'Docker'],
     result: 'Triagem e transferência automática de leads qualificados para o time comercial, aumentando as vendas.',
+    demo: 'whatsapp',
   },
   {
     name: 'QueroExtra',

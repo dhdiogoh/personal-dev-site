@@ -64,7 +64,15 @@
 .nodeOn { opacity: 1; border-color: rgb(61 169 124 / 0.8); background: rgb(61 169 124 / 0.16); box-shadow: 0 0 18px rgb(61 169 124 / 0.18); animation: light 0.45s var(--ease) both; }
 .nodeOn:not(:last-child)::after { background: var(--green-2); }
 .nodeFocus { border-color: var(--accent); background: rgb(255 138 61 / 0.12); box-shadow: 0 0 0 3px rgb(255 138 61 / 0.15); }
-.nodeWarn .node__icon { background: var(--accent); color: var(--ink); }
+.nodePending { opacity: 1; border-color: var(--accent); border-style: dashed; animation: wait 0.9s ease-in-out infinite alternate; }
+@keyframes wait { to { background: rgb(255 138 61 / 0.12); } }
+.nodeOn.nodeFocus .node__icon { background: var(--accent); color: var(--ink); }
+.node__badge {
+  padding: 1px 8px !important; border-radius: 999px !important; font-family: var(--body) !important; font-weight: 700;
+  background: var(--accent) !important; color: var(--ink) !important; animation: pop 0.35s var(--ease);
+}
+.notice { margin: 4px 0 0; background: #fff3c4; color: #5c4a00; animation: pop 0.3s var(--ease) 0.4s both; }
+.nodeOn.nodeWarn .node__icon { background: var(--accent); color: var(--ink); }
 @keyframes light { from { opacity: 0.62; border-color: rgb(245 241 232 / 0.1); background: transparent; } }
 .node__icon {
   width: 26px; height: 26px; flex: none; border-radius: 7px; display: grid; place-items: center;
@@ -117,7 +125,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .msg, .panel__item, .nodeOn { animation: none; }
+  .msg, .panel__item, .nodeOn, .nodePending, .node__badge, .notice { animation: none; }
   .node { transition: none; }
   .typing i { animation: none; }
 }

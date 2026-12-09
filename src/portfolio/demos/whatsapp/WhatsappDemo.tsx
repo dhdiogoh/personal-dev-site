@@ -10,7 +10,7 @@ import { Phone } from '../Devices'
 import base from '../Demo.module.css'
 import s from './Whatsapp.module.css'
 
-type Msg = { from: 'lead' | 'agent'; text: string }
+type Msg = { from: 'lead' | 'agent' | 'system'; text: string }
 type Panel = { kicker: string; items: ReactNode[] }
 
 type NodeId = 'whatsapp' | 'fila' | 'guard' | 'pii' | 'agente' | 'rag' | 'juiz' | 'crm'
@@ -23,6 +23,10 @@ interface Scene extends DemoStep {
   flow: NodeId[]
   /** Etapa em destaque (o assunto do passo). */
   focus: NodeId
+  /** Selo que aparece na etapa em destaque quando o agente responde. */
+  badge: string
+  /** Aviso do sistema no chat depois da resposta (ex.: transferência). */
+  notice?: string
   warn?: boolean
 }
 
@@ -52,6 +56,7 @@ const scenes: Scene[] = [
   {
     flow: BASE,
     focus: 'fila',
+    badge: 'na fila',
     title: 'O lead chama',
     caption: 'Um lead manda mensagem às 23h. Toque em enviar no celular para ver o agente responder na hora.',
     lead: 'Oi! Vi o anúncio do apartamento de 2 quartos. Ainda está disponível?',
@@ -69,6 +74,7 @@ const scenes: Scene[] = [
   {
     flow: [...BASE, 'rag', 'juiz'],
     focus: 'rag',
+    badge: '2 trechos',
     title: 'Resposta com base em documento',
     caption: 'O agente não inventa: ele busca a resposta nos documentos do imóvel (RAG) e um segundo modelo confere a resposta antes do envio.',
     lead: 'Qual o valor do condomínio? E aceita financiamento?',
@@ -92,6 +98,7 @@ const scenes: Scene[] = [
   {
     flow: BASE,
     focus: 'pii',
+    badge: 'mascarado',
     title: 'Dados pessoais mascarados',
     caption: 'O lead manda nome e CPF. Antes de chegar ao modelo de IA, esses dados viram marcadores. O modelo nunca vê o CPF.',
     lead: 'Sou a Carla Mendes, CPF 123.456.789-00. Consegue ver se meu nome está limpo?',
@@ -114,6 +121,7 @@ const scenes: Scene[] = [
   {
     flow: ['whatsapp', 'fila', 'guard', 'agente'],
     focus: 'guard',
+    badge: 'bloqueado',
     warn: true,
     title: 'Guardrail',
     caption: 'Alguém tenta mandar o agente ignorar as regras. O guardrail detecta a tentativa e o agente segue o roteiro, sem vazar nada.',
@@ -132,6 +140,7 @@ const scenes: Scene[] = [
   {
     flow: BASE,
     focus: 'agente',
+    badge: 'qualificado',
     title: 'Qualificação',
     caption: 'O agente faz as perguntas que o time comercial precisa e monta a ficha do lead conforme a conversa avança.',
     lead: 'Pode sim! Quero comprar em até 3 meses, com financiamento e FGTS.',
@@ -149,6 +158,8 @@ const scenes: Scene[] = [
   {
     flow: [...BASE, 'crm'],
     focus: 'crm',
+    badge: 'lead enviado',
+    notice: 'Conversa transferida para um corretor',
     title: 'Lead no CRM',
     caption: 'Com o ok do lead, o agente cria o card no CRM com o resumo da conversa e transfere o atendimento para um corretor humano.',
     lead: 'Pode sim, obrigada!',
@@ -198,7 +209,9 @@ function Chat({ history, phase, draft, onSend }: { history: Msg[]; phase: Phase;
       <div ref={list} className={s.list}>
         <p className={s.day}>Hoje · dados fictícios</p>
         {history.map((m, i) => (
-          <p key={i} className={`${s.msg} ${m.from === 'lead' ? s.msgOut : s.msgIn}`}>{m.text}</p>
+          m.from === 'system'
+            ? <p key={i} className={`${s.day} ${s.notice}`}>{m.text}</p>
+            : <p key={i} className={`${s.msg} ${m.from === 'lead' ? s.msgOut : s.msgIn}`}>{m.text}</p>
         ))}
         {phase === 'typing' && (
           <p className={`${s.msg} ${s.msgIn} ${s.typing}`} aria-label="Agente digitando"><i /><i /><i /></p>
@@ -220,10 +233,13 @@ function Flow({ scene, phase }: { scene: Scene; phase: Phase }) {
   return (
     <ol className={s.flow} aria-label="Caminho da mensagem">
       {NODES.map((n) => {
-        const on = live && scene.flow.includes(n.id)
-        const focus = on && n.id === scene.focus
-        const delay = on ? order++ * 160 : 0
-        const cls = [s.node, on && s.nodeOn, focus && s.nodeFocus, focus && scene.warn && s.nodeWarn].filter(Boolean).join(' ')
+        const isFocus = n.id === scene.focus
+        // A etapa em destaque só acende quando o agente responde; até lá fica "processando".
+        const on = live && scene.flow.includes(n.id) && (!isFocus || phase === 'done')
+        const pending = phase === 'typing' && isFocus
+        const focus = on && isFocus
+        const delay = on && !isFocus ? order++ * 140 : 0
+        const cls = [s.node, on && s.nodeOn, pending && s.nodePending, focus && s.nodeFocus, focus && scene.warn && s.nodeWarn].filter(Boolean).join(' ')
         return (
           <li key={`${n.id}-${live}`} className={cls} style={{ animationDelay: `${delay}ms` }}>
             <span className={s.node__icon} aria-hidden="true">
@@ -231,7 +247,11 @@ function Flow({ scene, phase }: { scene: Scene; phase: Phase }) {
             </span>
             <span className={s.node__body}>
               <span className={s.node__name}>{n.name}</span>
-              <span className={s.node__tools}>{n.tools.map((tool) => <span key={tool}>{tool}</span>)}</span>
+              <span className={s.node__tools}>
+                {focus
+                  ? <span className={s.node__badge}>{scene.badge}</span>
+                  : n.tools.map((tool) => <span key={tool}>{tool}</span>)}
+              </span>
             </span>
           </li>
         )
@@ -247,10 +267,10 @@ function Behind({ scene, phase }: { scene: Scene; phase: Phase }) {
       <p className={`${s.panel__label} cond`}>Por trás · <span>{scene.panel.kicker}</span></p>
       {!live && <p className={s.panel__empty}>Toque em enviar no celular para acender o caminho da mensagem.</p>}
       <Flow scene={scene} phase={phase} />
-      {live
+      {phase === 'done'
         ? <div className={s.panel__items}>
             {scene.panel.items.map((item, i) => (
-              <div key={i} className={s.panel__item} style={{ animationDelay: `${700 + i * 140}ms` }}>{item}</div>
+              <div key={i} className={s.panel__item} style={{ animationDelay: `${150 + i * 140}ms` }}>{item}</div>
             ))}
           </div>
         : null}
@@ -277,7 +297,7 @@ export default function WhatsappDemo() {
     if (phase !== 'draft') return
     if (reduced()) return setPhase('done')
     setPhase('typing')
-    timer.current = window.setTimeout(() => setPhase('done'), 1300)
+    timer.current = window.setTimeout(() => setPhase('done'), 1800)
   }
 
   const history: Msg[] = scenes.slice(0, index).flatMap((sc) => [
@@ -285,7 +305,10 @@ export default function WhatsappDemo() {
     ...sc.agent.map((text) => ({ from: 'agent' as const, text })),
   ])
   if (phase !== 'draft') history.push({ from: 'lead', text: scene.lead })
-  if (phase === 'done') scene.agent.forEach((text) => history.push({ from: 'agent', text }))
+  if (phase === 'done') {
+    scene.agent.forEach((text) => history.push({ from: 'agent', text }))
+    if (scene.notice) history.push({ from: 'system', text: scene.notice })
+  }
 
   return (
     <>

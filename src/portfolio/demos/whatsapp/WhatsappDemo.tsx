@@ -245,6 +245,7 @@ function Behind({ scene, phase }: { scene: Scene; phase: Phase }) {
   return (
     <aside className={s.panel} aria-live="polite">
       <p className={`${s.panel__label} cond`}>Por trás · <span>{scene.panel.kicker}</span></p>
+      {!live && <p className={s.panel__empty}>Toque em enviar no celular para acender o caminho da mensagem.</p>}
       <Flow scene={scene} phase={phase} />
       {live
         ? <div className={s.panel__items}>
@@ -252,7 +253,7 @@ function Behind({ scene, phase }: { scene: Scene; phase: Phase }) {
               <div key={i} className={s.panel__item} style={{ animationDelay: `${700 + i * 140}ms` }}>{item}</div>
             ))}
           </div>
-        : <p className={s.panel__empty}>Envie a mensagem no celular para acender o caminho.</p>}
+        : null}
     </aside>
   )
 }

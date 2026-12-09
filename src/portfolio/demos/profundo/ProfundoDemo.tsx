@@ -1,4 +1,4 @@
-import { Hotspot, PulseDot, StepBar, useDemoSteps, type DemoStep } from '../engine'
+import { Hotspot, StepBar, useDemoSteps, type DemoStep } from '../engine'
 import { Laptop, Phone } from '../Devices'
 import s from '../Demo.module.css'
 
@@ -13,20 +13,17 @@ const steps: DemoStep[] = [
     title: 'No celular',
     caption: 'A mesma experiência no celular, com layout próprio para tela pequena. Role dentro do aparelho.',
   },
-  {
-    title: 'Ao vivo',
-    caption: 'Para ver em tela cheia, com som e vídeo no tamanho original, abra o site ao vivo.',
-  },
 ]
 
 function Site({ label }: { label: string }) {
-  return <iframe className={s.frame} src={SITE} title={label} loading="lazy" />
+  // Sem allow-popups nem allow-top-navigation: nenhum link do site abre fora da demo.
+  return <iframe className={s.frame} src={SITE} title={label} loading="lazy" sandbox="allow-scripts allow-same-origin" referrerPolicy="no-referrer" />
 }
 
 export default function ProfundoDemo() {
   const ctl = useDemoSteps(steps)
   const { index, goTo } = ctl
-  const mobile = index >= 1
+  const mobile = index === 1
 
   return (
     <>
@@ -41,21 +38,7 @@ export default function ProfundoDemo() {
             : <Laptop><Site label="Site do Profundo no notebook" /></Laptop>}
         </div>
       </div>
-      <StepBar
-        ctl={ctl}
-        extra={
-          <a
-            className={`${s.ctl} ${s.ctlLive} cond`}
-            href={SITE}
-            target="_blank"
-            rel="noopener"
-            onClick={() => index === 1 && goTo(2)}
-          >
-            Abrir ao vivo <span aria-hidden="true">↗</span>
-            {index === 1 && <PulseDot />}
-          </a>
-        }
-      />
+      <StepBar ctl={ctl} />
     </>
   )
 }

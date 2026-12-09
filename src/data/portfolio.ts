@@ -86,7 +86,6 @@ export const caseStudies: CaseStudy[] = [
       'Site de uma página em que o scroll é um mergulho: pré-loader, vídeo em loop com crossfade, frase que se forma palavra por palavra, carrosséis com fotos reais e cardápio ao vivo em modal. As ilustrações seguem a estampa do uniforme da equipe.',
     stack: ['React', 'Vite', 'GSAP', 'Lenis', 'Three.js', 'Tailwind CSS', 'Vercel'],
     result: 'Entregue e no ar.',
-    link: { label: 'Abrir o site', href: 'https://profundo-lp.vercel.app' },
     demo: 'profundo',
   },
   {

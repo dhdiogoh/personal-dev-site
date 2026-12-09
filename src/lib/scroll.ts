@@ -24,3 +24,10 @@ export function scrollToHash(hash: string) {
   if (el) scrollToEl(el)
   return Boolean(el)
 }
+
+/** Pausa/retoma a rolagem suave da página (ex.: enquanto um modal está aberto). */
+export function setPageScrollLocked(locked: boolean) {
+  if (locked) lenis?.stop()
+  else lenis?.start()
+  document.documentElement.style.overflow = locked ? 'hidden' : ''
+}

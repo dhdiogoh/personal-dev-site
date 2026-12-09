@@ -1,0 +1,10 @@
+import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
+import type { DemoId } from '../../types/site'
+
+// Cada demo vira um chunk próprio: só é baixado quando o visitante abre o modal.
+// Demo ainda não construída = sem entrada aqui = o card não mostra o botão.
+export const demos: Partial<Record<DemoId, LazyExoticComponent<ComponentType>>> = {
+  profundo: lazy(() => import('./profundo/ProfundoDemo')),
+}
+
+export const hasDemo = (id?: DemoId): id is DemoId => Boolean(id && demos[id])

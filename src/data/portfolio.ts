@@ -48,7 +48,7 @@ export const experience: Experience[] = [
 
 export const caseStudies: CaseStudy[] = [
   {
-    name: 'Agentes de IA do Grupo Sinop',
+    name: 'Agentes de IA no WhatsApp',
     context: '5 agentes com RAG em produção · Bermax',
     problem: 'O atendimento comercial era manual e os leads chegavam ao time de vendas sem nenhuma triagem.',
     built:
@@ -76,6 +76,18 @@ export const caseStudies: CaseStudy[] = [
       'Front a partir de design system próprio e back com permissões por módulo e isolamento de dados em três camadas (tenant_id em todas as tabelas, RLS no PostgreSQL e Edge Functions validando permissões), com testes garantindo que nenhum usuário acesse dados de outro sem permissão. Cobrança via Stripe e testes no CI/CD.',
     stack: ['Next.js', 'React', 'TypeScript', 'React Query', 'shadcn/ui', 'PostgreSQL', 'Supabase', 'Stripe', 'Jest', 'Playwright'],
     result: 'Substituiu o ClickUp na gestão interna e de clientes da agência.',
+  },
+  {
+    name: 'Profundo',
+    context: 'Site institucional · Sushi Ruy Barbosa',
+    problem:
+      'O restaurante precisava de um site que levasse para o digital a mesma identidade que o cliente encontra na casa física.',
+    built:
+      'Site de uma página em que o scroll é um mergulho: pré-loader, vídeo em loop com crossfade, frase que se forma palavra por palavra, carrosséis com fotos reais e cardápio ao vivo em modal. As ilustrações seguem a estampa do uniforme da equipe.',
+    stack: ['React', 'Vite', 'GSAP', 'Lenis', 'Three.js', 'Tailwind CSS', 'Vercel'],
+    result: 'Entregue e no ar.',
+    link: { label: 'Abrir o site', href: 'https://profundo-lp.vercel.app' },
+    demo: 'profundo',
   },
   {
     name: 'NodePY',

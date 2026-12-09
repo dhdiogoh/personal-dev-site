@@ -7,6 +7,7 @@ export const demos: Partial<Record<DemoId, LazyExoticComponent<ComponentType>>> 
   whatsapp: lazy(() => import('./whatsapp/WhatsappDemo')),
   profundo: lazy(() => import('./profundo/ProfundoDemo')),
   clunk: lazy(() => import('./clunk/ClunkDemo')),
+  queroextra: lazy(() => import('./queroextra/QueroExtraDemo')),
 }
 
 export const hasDemo = (id?: DemoId): id is DemoId => Boolean(id && demos[id])

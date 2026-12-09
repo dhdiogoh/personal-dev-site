@@ -66,6 +66,7 @@ export const caseStudies: CaseStudy[] = [
       'Responsável técnico da arquitetura ao deploy, com desenvolvimento IA-first visível no repositório (.claude e CLAUDE.md com contexto e padrões). Fluxo financeiro com Pix, split e custódia e idempotência nos webhooks.',
     stack: ['React', 'Node.js', 'TypeScript', 'Supabase (PostgreSQL)', 'OAuth2/JWT', 'Pix', 'Playwright', 'Claude Code'],
     result: 'Pagamento garantido para freelancers e empresas, com saque no mesmo dia do evento.',
+    demo: 'queroextra',
     link: { label: 'Ver repositório no GitHub', href: 'https://github.com/BermaxCulture/queroextra-app' },
   },
   {

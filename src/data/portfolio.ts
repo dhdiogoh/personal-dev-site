@@ -48,8 +48,9 @@ export const experience: Experience[] = [
 
 export const caseStudies: CaseStudy[] = [
   {
-    name: 'Agentes de IA do Grupo Sinop',
+    name: 'Agentes de IA no WhatsApp',
     context: '5 agentes com RAG em produção · Bermax',
+    demo: 'whatsapp',
     problem: 'O atendimento comercial era manual e os leads chegavam ao time de vendas sem nenhuma triagem.',
     built:
       '5 agentes especializados com uso de ferramentas, RAG sobre documentos vetorizados, guardrails contra prompt injection, mascaramento de PII e LLM como juiz. Um container por agente, Redis como fila de mensagens e integração ao CRM via API.',
@@ -66,6 +67,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ['React', 'Node.js', 'TypeScript', 'Supabase (PostgreSQL)', 'OAuth2/JWT', 'Pix', 'Playwright', 'Claude Code'],
     result: 'Pagamento garantido para freelancers e empresas, com saque no mesmo dia do evento.',
     link: { label: 'Ver repositório no GitHub', href: 'https://github.com/BermaxCulture/queroextra-app' },
+    demo: 'queroextra',
   },
   {
     name: 'Clunk',
@@ -76,6 +78,18 @@ export const caseStudies: CaseStudy[] = [
       'Front a partir de design system próprio e back com permissões por módulo e isolamento de dados em três camadas (tenant_id em todas as tabelas, RLS no PostgreSQL e Edge Functions validando permissões), com testes garantindo que nenhum usuário acesse dados de outro sem permissão. Cobrança via Stripe e testes no CI/CD.',
     stack: ['Next.js', 'React', 'TypeScript', 'React Query', 'shadcn/ui', 'PostgreSQL', 'Supabase', 'Stripe', 'Jest', 'Playwright'],
     result: 'Substituiu o ClickUp na gestão interna e de clientes da agência.',
+    demo: 'clunk',
+  },
+  {
+    name: 'Profundo',
+    context: 'Landing page imersiva · Sushi Ruy Barbosa',
+    problem: 'O restaurante precisava de uma presença digital à altura da experiência da casa, que une cozinha japonesa, brasa e Amazônia.',
+    built:
+      'Landing em React e Vite onde o scroll conta a descida de um mergulho: preloader, vídeo no hero, frase que se forma no scroll, carrosséis, cardápio em modal e ilustrações que vêm do uniforme da equipe. Animações com GSAP, Lenis e anime.js.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'GSAP', 'Lenis', 'anime.js', 'three.js'],
+    result: 'Entregue e no ar, com a identidade da loja física levada para o digital.',
+    link: { label: 'Ver site no ar', href: 'https://profundo-lp.vercel.app' },
+    demo: 'profundo',
   },
   {
     name: 'NodePY',

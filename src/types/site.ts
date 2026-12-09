@@ -79,7 +79,11 @@ export interface CaseStudy {
   stack: string[]
   result: string
   link?: { label: string; href: string }
+  /** Demo interativa aberta no modal do card. */
+  demo?: DemoId
 }
+
+export type DemoId = 'whatsapp' | 'clunk' | 'queroextra' | 'profundo'
 
 export interface StackGroup {
   title: string

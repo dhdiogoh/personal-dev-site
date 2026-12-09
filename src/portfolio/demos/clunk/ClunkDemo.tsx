@@ -121,7 +121,7 @@ function ClientMark({ c, size = 28 }: { c: Pick<Cliente, 'iniciais' | 'cor'>; si
 }
 
 function Toast({ children }: { children: ReactNode }) {
-  return <div className={s.toast} role="status"><span className={s.toast__icon}><Ico name="check" size={14} /></span>{children}</div>
+  return <div className={s.toast} role="status"><span className={s.toast__icon}><Ico name="check" size={14} /></span><span>{children}</span></div>
 }
 
 function Crumbs({ items, children }: { items: string[]; children?: ReactNode }) {

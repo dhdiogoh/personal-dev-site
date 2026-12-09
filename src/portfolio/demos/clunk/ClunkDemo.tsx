@@ -139,8 +139,6 @@ function Crumbs({ items, children }: { items: string[]; children?: ReactNode }) 
   )
 }
 
-}
-
 /* --------------------------------------------------------------------------
    Casca do app: sidebar, header e navegação do celular
    -------------------------------------------------------------------------- */

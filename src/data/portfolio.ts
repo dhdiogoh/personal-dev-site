@@ -77,6 +77,7 @@ export const caseStudies: CaseStudy[] = [
       'Front a partir de design system próprio e back com permissões por módulo e isolamento de dados em três camadas (tenant_id em todas as tabelas, RLS no PostgreSQL e Edge Functions validando permissões), com testes garantindo que nenhum usuário acesse dados de outro sem permissão. Cobrança via Stripe e testes no CI/CD.',
     stack: ['Next.js', 'React', 'TypeScript', 'React Query', 'shadcn/ui', 'PostgreSQL', 'Supabase', 'Stripe', 'Jest', 'Playwright'],
     result: 'Substituiu o ClickUp na gestão interna e de clientes da agência.',
+    demo: 'clunk',
   },
   {
     name: 'Profundo',

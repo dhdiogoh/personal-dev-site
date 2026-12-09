@@ -139,8 +139,6 @@ function Crumbs({ items, children }: { items: string[]; children?: ReactNode }) 
   )
 }
 
-function PrimaryBtn({ children, icon = 'plus', on, onClick }: { children: ReactNode; icon?: IconName; on?: boolean; onClick?: () => void }) {
-  return <Hot on={on} onClick={onClick} className={s.btnPrimary}><Ico name={icon} size={15} />{children}</Hot>
 }
 
 /* --------------------------------------------------------------------------
@@ -356,7 +354,7 @@ function Producao({ ag, mobile, tab, setTab, hotDelegadas }: { ag: Agencia; mobi
         {PROD_TABS.map((t) => (
           <Hot key={t.id} on={t.id === 'delegadas' && hotDelegadas} onClick={() => setTab(t.id)} className={`${s.tab} ${tab === t.id ? s.tabOn : ''}`}>
             <Ico name={t.icon} size={15} className={s.tab__icon} />
-            <span style={{ ['--c' as string]: t.cor }} className={s.tab__label}>{t.nome}</span>
+            <span className={s.tab__label}>{t.nome}</span>
           </Hot>
         ))}
       </div>

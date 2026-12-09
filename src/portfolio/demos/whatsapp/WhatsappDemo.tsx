@@ -227,7 +227,7 @@ function Flow({ scene, phase }: { scene: Scene; phase: Phase }) {
         return (
           <li key={`${n.id}-${live}`} className={cls} style={{ animationDelay: `${delay}ms` }}>
             <span className={s.node__icon} aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18"><path d={n.icon} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16"><path d={n.icon} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </span>
             <span className={s.node__body}>
               <span className={s.node__name}>{n.name}</span>
@@ -244,20 +244,15 @@ function Behind({ scene, phase }: { scene: Scene; phase: Phase }) {
   const live = phase !== 'draft'
   return (
     <aside className={s.panel} aria-live="polite">
-      <div className={s.panel__col}>
-        <p className={`${s.panel__label} cond`}>Arquitetura</p>
-        <Flow scene={scene} phase={phase} />
-      </div>
-      <div className={s.panel__col}>
-        <p className={`${s.panel__label} cond`}>Por trás · <span>{scene.panel.kicker}</span></p>
-        {!live
-          ? <p className={s.panel__empty}>Envie a mensagem do lead no celular. O caminho dela acende ao lado e os detalhes aparecem aqui.</p>
-          : <div className={s.panel__items}>
-              {scene.panel.items.map((item, i) => (
-                <div key={i} className={s.panel__item} style={{ animationDelay: `${300 + i * 140}ms` }}>{item}</div>
-              ))}
-            </div>}
-      </div>
+      <p className={`${s.panel__label} cond`}>Por trás · <span>{scene.panel.kicker}</span></p>
+      <Flow scene={scene} phase={phase} />
+      {live
+        ? <div className={s.panel__items}>
+            {scene.panel.items.map((item, i) => (
+              <div key={i} className={s.panel__item} style={{ animationDelay: `${700 + i * 140}ms` }}>{item}</div>
+            ))}
+          </div>
+        : <p className={s.panel__empty}>Envie a mensagem no celular para acender o caminho.</p>}
     </aside>
   )
 }

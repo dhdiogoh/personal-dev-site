@@ -58,7 +58,7 @@ const scenes: Scene[] = [
     focus: 'fila',
     badge: 'na fila',
     title: 'O lead chama',
-    caption: 'Um lead manda mensagem às 23h. Toque em enviar no celular para ver o agente responder na hora.',
+    caption: 'Um lead manda mensagem às 23h. Toque em "Enviar mensagem" para ver o agente responder na hora.',
     lead: 'Oi! Vi o anúncio do apartamento de 2 quartos. Ainda está disponível?',
     agent: ['Oi! Está disponível sim 😊 Sou a assistente virtual da Imobiliária Modelo. Posso te passar os detalhes e tirar suas dúvidas por aqui.'],
     panel: {
@@ -217,6 +217,7 @@ function Chat({ history, phase, draft, onSend }: { history: Msg[]; phase: Phase;
           <p className={`${s.msg} ${s.msgIn} ${s.typing}`} aria-label="Agente digitando"><i /><i /><i /></p>
         )}
       </div>
+      {draft && <p className={s.tip} aria-hidden="true">Toque para enviar</p>}
       <div className={s.composer}>
         <p className={s.composer__input}>{draft ?? 'Mensagem'}</p>
         <Hotspot active={Boolean(draft)} onClick={onSend} label="Enviar mensagem do lead" className={s.send}>
@@ -265,7 +266,7 @@ function Behind({ scene, phase }: { scene: Scene; phase: Phase }) {
   return (
     <aside className={s.panel} aria-live="polite">
       <p className={`${s.panel__label} cond`}>Por trás · <span>{scene.panel.kicker}</span></p>
-      {!live && <p className={s.panel__empty}>Toque em enviar no celular para acender o caminho da mensagem.</p>}
+      {!live && <p className={s.panel__empty}>Envie a mensagem para ver o caminho dela acender.</p>}
       <Flow scene={scene} phase={phase} />
       {phase === 'done'
         ? <div className={s.panel__items}>
@@ -326,7 +327,11 @@ export default function WhatsappDemo() {
           <Behind scene={scene} phase={phase} />
         </div>
       </div>
-      <StepBar ctl={ctl} />
+      <StepBar
+        ctl={ctl}
+        hintNext={phase === 'done'}
+        action={phase === 'draft' ? { label: 'Enviar mensagem', onClick: send } : phase === 'typing' ? { label: 'Respondendo…', disabled: true } : undefined}
+      />
     </>
   )
 }

@@ -2,7 +2,7 @@ import { stackGroups, stackMain } from '../data/portfolio'
 import { useReveal } from './useReveal'
 import s from './Portfolio.module.css'
 
-const ICONS = 'https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons'
+const ICONS = 'https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons'
 
 export default function PStack() {
   const root = useReveal(`.${s.tools}, .${s.more}`)

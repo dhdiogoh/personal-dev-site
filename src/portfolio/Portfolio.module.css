@@ -172,7 +172,7 @@
 }
 .contact__cv { margin-top: 28px; }
 .contact .contact__links { margin-top: 0; max-width: none; }
-.contact__title { font-size: clamp(44px, 7vw, 116px); }
+.contact__title { font-size: clamp(40px, 5.4vw, 88px); }
 
 @media (max-width: 900px) {
   .contact { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'links'; row-gap: 40px; }

@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { person, cvUrl } from '../data/portfolio'
 import { profile } from '../data/site'
 import { floatCloud, gsap, isMobile, prefersReducedMotion, useGSAP } from '../lib/gsap'
+import { introDone } from '../lib/intro'
 import Cloud from '../components/Cloud'
 import h from '../components/Hero.module.css'
 import s from './Portfolio.module.css'
@@ -10,7 +11,7 @@ const HELLO = 'opa!'
 const FETCH_HIGH = { fetchpriority: 'high' }
 const EXT = { target: '_blank', rel: 'noopener' }
 
-// Mesmo visual do Hero da home (reaproveita Hero.module.css); sem pré-loader, a entrada toca na hora.
+// Mesmo visual do Hero da home (reaproveita Hero.module.css). A entrada espera o pré-loader terminar.
 export default function PHero() {
   const root = useRef<HTMLElement>(null)
 
@@ -20,12 +21,13 @@ export default function PHero() {
       const q = (cls: string) => `.${h[cls]}`
       const img = root.current!.querySelector(`${q('hero__portrait')} img`)!
 
-      gsap.timeline({ defaults: { ease: 'power4.out' } })
-        .from(img, { yPercent: 18, opacity: 0, duration: 1.2 })
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } })
+      tl        .from(img, { yPercent: 18, opacity: 0, duration: 1.2 })
         .from(q('hero__card'), { y: 40, opacity: 0, duration: 0.9 }, 0.15)
         .from('[data-ch]', { yPercent: 110, rotate: (i: number) => (i % 2 ? 12 : -12), duration: 0.9, stagger: 0.07, ease: 'back.out(2)' }, 0.35)
         .from(`${q('hero__intro')}, ${q('hero__actions')}`, { y: 16, opacity: 0, duration: 0.7, stagger: 0.08 }, 0.7)
         .from(q('hero__status'), { yPercent: 100, duration: 0.6 }, 0.9)
+      introDone.then(() => tl.play())
 
       const clouds = gsap.utils.toArray<SVGSVGElement>('.cloud')
       clouds.forEach((c, i) => floatCloud(c, i))

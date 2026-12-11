@@ -142,6 +142,7 @@ export const stackMain: StackTool[] = [
   { name: 'Python', icon: 'python' },
   { name: 'TypeScript', icon: 'typescript' },
   { name: 'Node.js', icon: 'nodedotjs' },
+  { name: 'NestJS', icon: 'nestjs', note: 'em estudo' },
   { name: 'React', icon: 'react' },
   { name: 'Next.js', icon: 'nextdotjs' },
   { name: 'Flask', icon: 'flask' },
@@ -157,6 +158,8 @@ export const stackMain: StackTool[] = [
   { name: 'Google Cloud', icon: 'googlecloud' },
   { name: 'GitHub Actions', icon: 'githubactions' },
   { name: 'Tailwind CSS', icon: 'tailwindcss' },
+  { name: 'Jira', icon: 'jira' },
+  { name: 'AWS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg', note: 'acadêmico' },
 ]
 
 // O resto do dia a dia, em menos destaque.
@@ -167,7 +170,7 @@ export const stackGroups: StackGroup[] = [
   },
   {
     title: 'Back-end',
-    items: ['NestJS', 'APIs REST', 'Swagger/OpenAPI', 'Postman', 'Webhooks com idempotência', 'OAuth2/JWT', 'Microsserviços', 'Filas com Redis'],
+    items: ['APIs REST', 'Swagger/OpenAPI', 'Postman', 'Webhooks com idempotência', 'OAuth2/JWT', 'Microsserviços', 'Filas com Redis'],
   },
   {
     title: 'Front-end',
@@ -179,8 +182,7 @@ export const stackGroups: StackGroup[] = [
   },
   {
     title: 'Métodos',
-    items: ['Scrum', 'Jira', 'n8n'],
-    aside: { note: 'Em projeto acadêmico', items: ['AWS (EC2, S3, Lambda)'] },
+    items: ['Scrum', 'n8n'],
   },
 ]
 

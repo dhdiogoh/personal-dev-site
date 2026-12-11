@@ -17,8 +17,9 @@ export default function PStack() {
         <ul className={s.tools}>
           {stackMain.map((t) => (
             <li key={t.name} className={s.tool}>
-              <img src={`${ICONS}/${t.icon}.svg`} alt="" width={36} height={36} loading="lazy" decoding="async" />
+              <img src={t.icon.startsWith('http') ? t.icon : `${ICONS}/${t.icon}.svg`} alt="" width={36} height={36} loading="lazy" decoding="async" />
               <span className="cond">{t.name}</span>
+              {t.note && <small className={s.tool__note}>{t.note}</small>}
             </li>
           ))}
         </ul>

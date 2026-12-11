@@ -87,8 +87,10 @@ export type DemoId = 'whatsapp' | 'fila' | 'clunk' | 'queroextra' | 'profundo' |
 
 export interface StackTool {
   name: string
-  /** slug do simple-icons */
+  /** slug do simple-icons ou URL completa do ícone */
   icon: string
+  /** Qualificador honesto (ex.: em estudo, acadêmico). */
+  note?: string
 }
 
 export interface StackGroup {

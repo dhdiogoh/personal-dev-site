@@ -110,6 +110,7 @@ export const caseStudies: CaseStudy[] = [
       'Plataforma em nuvem de automação de workflows, com evolução da arquitetura de monolito para Angular e Flask com microsserviços em Docker.',
     stack: ['Python', 'Flask', 'MongoDB', 'Angular', 'Docker'],
     result: 'Usado pelos parceiros da Venda ERP para automatizar processos nos próprios ERPs.',
+    demo: 'nodepy',
   },
 ]
 

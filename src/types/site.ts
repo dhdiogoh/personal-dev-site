@@ -83,7 +83,7 @@ export interface CaseStudy {
   demo?: DemoId
 }
 
-export type DemoId = 'whatsapp' | 'fila' | 'clunk' | 'queroextra' | 'profundo'
+export type DemoId = 'whatsapp' | 'fila' | 'clunk' | 'queroextra' | 'profundo' | 'nodepy'
 
 export interface StackGroup {
   title: string

@@ -9,6 +9,7 @@ export const demos: Partial<Record<DemoId, LazyExoticComponent<ComponentType>>> 
   fila: lazy(() => import('./fila/FilaDemo')),
   clunk: lazy(() => import('./clunk/ClunkDemo')),
   queroextra: lazy(() => import('./queroextra/QueroExtraDemo')),
+  nodepy: lazy(() => import('./nodepy/NodepyDemo')),
 }
 
 export const hasDemo = (id?: DemoId): id is DemoId => Boolean(id && demos[id])

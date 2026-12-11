@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { caseStudies } from '../data/portfolio'
 import type { CaseStudy } from '../types/site'
 import { hasDemo } from './demos/registry'
-import DemoCover from './DemoCover'
+import DemoPreview from './demos/DemoPreview'
 import { useReveal } from './useReveal'
 import s from './Portfolio.module.css'
 
@@ -13,7 +13,6 @@ export default function PProjects() {
   const root = useReveal()
   const total = caseStudies.length
   const [open, setOpen] = useState<CaseStudy | null>(null)
-  const [more, setMore] = useState<string | null>(null)
   const track = useRef<HTMLOListElement>(null)
   const [edge, setEdge] = useState({ start: true, end: false })
 
@@ -58,42 +57,36 @@ export default function PProjects() {
         tabIndex={0}
         data-lenis-prevent
       >
-        {caseStudies.map((p, i) => {
-          const expanded = more === p.name
-          return (
-            <li key={p.name} className={`${s.card} ${expanded ? s.cardOpen : ''}`}>
-              <div className={s.cover}>
-                <DemoCover id={p.demo} title={p.name} />
-                {hasDemo(p.demo) && (
-                  <button type="button" className={`${s.cover__btn} cond`} onClick={() => setOpen(p)}>
-                    <span className={s.card__demoDot} aria-hidden="true" /> Abrir demo
-                  </button>
-                )}
+        {caseStudies.map((p, i) => (
+          <li key={p.name} className={s.card}>
+            {hasDemo(p.demo) && (
+              <button type="button" className={s.cover} onClick={() => setOpen(p)} aria-label={`Abrir demo: ${p.name}`}>
+                <DemoPreview id={p.demo} />
+                <span className={`${s.cover__btn} cond`}>
+                  <span className={s.card__demoDot} aria-hidden="true" /> Abrir demo
+                </span>
+              </button>
+            )}
+            <div className={s.card__body}>
+              <p className={`${s.card__ctx} cond`}>
+                <span>{p.context}</span>
+                <span aria-hidden="true">{`${i + 1}/${total}`}</span>
+              </p>
+              <h3 className={s.card__name}>{p.name}</h3>
+              <p className={s.card__text}><strong>Problema.</strong> {p.problem}</p>
+              <p className={s.card__text}><strong>O que construí.</strong> {p.built}</p>
+              <p className={`${s.card__text} ${s.card__res}`}><strong>Resultado.</strong> {p.result}</p>
+              <div className={s.tags} aria-label="Stack">
+                {p.stack.map((t) => <span key={t} className="tag cond">{t}</span>)}
               </div>
-              <div className={s.card__body}>
-                <p className={`${s.card__ctx} cond`}>
-                  <span>{p.context}</span>
-                  <span aria-hidden="true">{`${i + 1}/${total}`}</span>
-                </p>
-                <h3 className={s.card__name}>{p.name}</h3>
-                <p className={s.card__text}><strong>Problema.</strong> {p.problem}</p>
-                <p className={s.card__text}><strong>O que construí.</strong> {p.built}</p>
-                <p className={`${s.card__text} ${s.card__res}`}><strong>Resultado.</strong> {p.result}</p>
-                <button type="button" className={`${s.card__more} cond`} onClick={() => setMore(expanded ? null : p.name)} aria-expanded={expanded}>
-                  {expanded ? 'Ver menos' : 'Ver mais'}
-                </button>
-                <div className={s.tags} aria-label="Stack">
-                  {p.stack.map((t) => <span key={t} className="tag cond">{t}</span>)}
-                </div>
-                {p.link && (
-                  <a className={`${s.card__link} cond`} href={p.link.href} target="_blank" rel="noopener">
-                    {p.link.label} <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-              </div>
-            </li>
-          )
-        })}
+              {p.link && (
+                <a className={`${s.card__link} cond`} href={p.link.href} target="_blank" rel="noopener">
+                  {p.link.label} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
       </ol>
       {open && hasDemo(open.demo) && (
         <Suspense fallback={null}>

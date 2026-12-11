@@ -23,6 +23,16 @@ export const about =
 
 export const experience: Experience[] = [
   {
+    company: 'Freelancer',
+    role: 'Desenvolvedor Full Stack e IA',
+    period: 'Jul 2026 – Atual',
+    bullets: [
+      'Atuo de forma independente em projetos com IA, agentes e automação, e em aplicações full stack, da conversa com o negócio ao deploy.',
+      'Disponível para novas oportunidades, em vaga remota ou projetos.',
+    ],
+    tags: ['Python', 'TypeScript', 'React', 'Node.js', 'LangChain'],
+  },
+  {
     company: 'Bermax',
     role: 'Desenvolvedor Full Stack',
     period: 'Jul 2024 – Jul 2026',

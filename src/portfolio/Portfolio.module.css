@@ -57,8 +57,15 @@
 /* Projetos: carrossel de cards ---------------------------------------------- */
 .head__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .rail { position: relative; }
+.rail::before, .rail::after {
+  content: ''; position: absolute; z-index: 1; top: 0; bottom: 28px; width: clamp(48px, 9vw, 140px); pointer-events: none;
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); transition: opacity 0.3s var(--ease);
+}
+.rail::before { left: 0; background: linear-gradient(to left, rgb(220 239 227 / 0), var(--mint)); -webkit-mask-image: linear-gradient(to left, transparent, #000 70%); mask-image: linear-gradient(to left, transparent, #000 70%); }
+.rail::after { right: 0; background: linear-gradient(to right, rgb(220 239 227 / 0), var(--mint)); -webkit-mask-image: linear-gradient(to right, transparent, #000 70%); mask-image: linear-gradient(to right, transparent, #000 70%); }
+.atStart::before, .atEnd::after { opacity: 0; }
 .arrow {
-  position: absolute; z-index: 2; top: 120px; width: 56px; height: 56px; border-radius: 50%; border: var(--line); background: var(--accent); color: var(--ink);
+  position: absolute; z-index: 2; top: 50%; margin-top: -42px; width: 56px; height: 56px; border-radius: 50%; border: var(--line); background: var(--accent); color: var(--ink);
   box-shadow: 3px 3px 0 var(--ink); font-weight: 800;
   font-size: 22px; line-height: 1; display: grid; place-items: center;
   transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease);
@@ -70,7 +77,10 @@
 
 .cards {
   list-style: none; margin: 0; padding: 4px var(--gutter) 28px; display: flex; align-items: stretch; gap: 20px;
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: thin;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+}
+.cards::-webkit-scrollbar { display: none; }
+.cards {
 }
 .card {
   flex: 0 0 min(380px, 82vw); scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden;
@@ -100,7 +110,7 @@
 @media (prefers-reduced-motion: reduce) { .cover__btn, .arrow { transition: none; } }
 
 @media (max-width: 900px) {
-  .arrow { width: 46px; height: 46px; top: 90px; }
+  .arrow { width: 46px; height: 46px; margin-top: -37px; }
 }
 
 /* Stack -------------------------------------------------------------------- */

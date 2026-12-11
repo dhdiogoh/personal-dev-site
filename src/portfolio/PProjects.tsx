@@ -45,7 +45,7 @@ export default function PProjects() {
           </div>
         </header>
       </div>
-      <div className={s.rail}>
+      <div className={`${s.rail} ${edge.start ? s.atStart : ''} ${edge.end ? s.atEnd : ''}`}>
       <button type="button" className={`${s.arrow} ${s.arrowPrev}`} onClick={() => go(-1)} disabled={edge.start} aria-label="Projeto anterior">←</button>
       <button type="button" className={`${s.arrow} ${s.arrowNext}`} onClick={() => go(1)} disabled={edge.end} aria-label="Próximo projeto">→</button>
       <ol

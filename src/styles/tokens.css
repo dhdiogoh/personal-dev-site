@@ -12,6 +12,7 @@
   --ink: #0b0b0f;
   --cream: #f5f1e8;
   --paper: #fbf8f1;
+  --mint: #dcefe3;
   --accent: #ff8a3d;
 
   --display: 'Archivo', 'Arial Black', sans-serif;
@@ -84,7 +85,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (min-width: 1024px) { .section { padding-block: 128px; } }
 .section--tight { padding-top: 0 !important; }
 .section--cream { background: var(--cream); }
-.section--ink { background: var(--ink); color: var(--cream); }
+.section--mint { background: var(--mint); color: var(--ink); border-block: var(--line); }
 .section__head { margin-bottom: clamp(40px, 5vw, 72px); }
 
 /* Primitivos compartilhados entre componentes ----------------------------- */

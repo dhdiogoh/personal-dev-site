@@ -1,69 +1,92 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { caseStudies } from '../data/portfolio'
 import type { CaseStudy } from '../types/site'
 import { hasDemo } from './demos/registry'
+import DemoPreview from './demos/DemoPreview'
 import { useReveal } from './useReveal'
 import s from './Portfolio.module.css'
 
-// O modal (e cada demo) só é baixado quando alguém clica em "Ver demo".
+// O modal (e cada demo) só é baixado quando alguém clica em "Abrir demo".
 const DemoModal = lazy(() => import('./demos/DemoModal'))
 
 export default function PProjects() {
-  const root = useReveal(`.${s.card}`)
+  const root = useReveal()
   const total = caseStudies.length
   const [open, setOpen] = useState<CaseStudy | null>(null)
+  const track = useRef<HTMLOListElement>(null)
+  const [edge, setEdge] = useState({ start: true, end: false })
+
+  const update = useCallback(() => {
+    const el = track.current
+    if (!el) return
+    setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 })
+  }, [])
+
+  useEffect(() => {
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [update])
+
+  const go = (dir: 1 | -1) => {
+    const el = track.current
+    const card = el?.querySelector<HTMLElement>(`.${s.card}`)
+    if (!el || !card) return
+    el.scrollBy({ left: dir * (card.offsetWidth + 20), behavior: 'smooth' })
+  }
 
   return (
-    <section ref={root} className="section section--ink" id="projetos">
+    <section ref={root} className="section section--mint" id="projetos">
       <div className="wrap">
-        <header className="section__head">
-          <p className="label">Projetos</p>
-          <h2 className="h2">O que eu construí</h2>
+        <header className={`section__head ${s.head__row}`}>
+          <div>
+            <p className="label">Projetos</p>
+            <h2 className="h2">O que eu construí</h2>
+          </div>
         </header>
-        <ol className={s.cards}>
-          {caseStudies.map((p, i) => (
-            <li key={p.name} className={s.card}>
-              <div className={`${s.card__head} cond`}>
+      </div>
+      <div className={`${s.rail} ${edge.start ? s.atStart : ''} ${edge.end ? s.atEnd : ''}`}>
+      <button type="button" className={`${s.arrow} ${s.arrowPrev}`} onClick={() => go(-1)} disabled={edge.start} aria-label="Projeto anterior">←</button>
+      <button type="button" className={`${s.arrow} ${s.arrowNext}`} onClick={() => go(1)} disabled={edge.end} aria-label="Próximo projeto">→</button>
+      <ol
+        ref={track}
+        className={s.cards}
+        onScroll={update}
+        aria-label="Projetos"
+        tabIndex={0}
+        data-lenis-prevent
+      >
+        {caseStudies.map((p, i) => (
+          <li key={p.name} className={s.card}>
+            {hasDemo(p.demo) && (
+              <button type="button" className={s.cover} onClick={() => setOpen(p)} aria-label={`Abrir demo: ${p.name}`}>
+                <DemoPreview id={p.demo} />
+                <span className={`${s.cover__btn} cond`}>
+                  <span className={s.card__demoDot} aria-hidden="true" /> Abrir demo
+                </span>
+              </button>
+            )}
+            <div className={s.card__body}>
+              <p className={`${s.card__ctx} cond`}>
                 <span>{p.context}</span>
                 <span aria-hidden="true">{`${i + 1}/${total}`}</span>
+              </p>
+              <h3 className={s.card__name}>{p.name}</h3>
+              <p className={s.card__text}><strong>Problema.</strong> {p.problem}</p>
+              <p className={s.card__text}><strong>O que construí.</strong> {p.built}</p>
+              <p className={`${s.card__text} ${s.card__res}`}><strong>Resultado.</strong> {p.result}</p>
+              <div className={s.tags} aria-label="Stack">
+                {p.stack.map((t) => <span key={t} className="tag cond">{t}</span>)}
               </div>
-              <div className={s.card__body}>
-                <h3 className={s.card__name}>{p.name}</h3>
-                <dl className={s.card__facts}>
-                  <div>
-                    <dt>Problema</dt>
-                    <dd>{p.problem}</dd>
-                  </div>
-                  <div>
-                    <dt>O que construí</dt>
-                    <dd>{p.built}</dd>
-                  </div>
-                </dl>
-                <div className={s.tags} aria-label="Stack">
-                  {p.stack.map((t) => <span key={t} className="tag cond">{t}</span>)}
-                </div>
-                {(hasDemo(p.demo) || p.link) && (
-                  <div className={s.card__actions}>
-                    {hasDemo(p.demo) && (
-                      <button type="button" className={`${s.card__demo} cond`} onClick={() => setOpen(p)}>
-                        <span className={s.card__demoDot} aria-hidden="true" /> Ver demo
-                      </button>
-                    )}
-                    {p.link && (
-                      <a className={`${s.card__link} cond`} href={p.link.href} target="_blank" rel="noopener">
-                        {p.link.label} <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-              <div className={s.card__result}>
-                <p className="label">Resultado</p>
-                <p className={s.card__resultText}>{p.result}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+              {p.link && (
+                <a className={`${s.card__link} cond`} href={p.link.href} target="_blank" rel="noopener">
+                  {p.link.label} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
       </div>
       {open && hasDemo(open.demo) && (
         <Suspense fallback={null}>

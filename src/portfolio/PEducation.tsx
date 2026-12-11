@@ -9,7 +9,7 @@ export default function PEducation() {
   const root = useReveal(`.${a.spec}`)
 
   return (
-    <section ref={root} className="section section--ink" id="formacao">
+    <section ref={root} className="section section--mint" id="formacao">
       <div className="wrap">
         <header className="section__head">
           <p className="label">Base</p>

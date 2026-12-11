@@ -23,6 +23,17 @@ export const about =
 
 export const experience: Experience[] = [
   {
+    company: 'Freelancer',
+    role: 'Desenvolvedor Full Stack',
+    period: 'Jul 2026 – Atual',
+    bullets: [
+      'Desenvolvi para a Link Church um sistema de fila com WhatsApp para atendimentos em evento: cadastro por QR Code, painel em tempo real para o coordenador e avisos automáticos pela WhatsApp Cloud API oficial.',
+      'Resultado: em 2 dias, 101 inscritos, 84% de comparecimento e 97% de aprovação do formato.',
+      'Entreguei o e-commerce da Nutriamazon na Nuvemshop.',
+    ],
+    tags: ['React', 'TypeScript', 'Supabase', 'WhatsApp Cloud API', 'Nuvemshop'],
+  },
+  {
     company: 'Bermax',
     role: 'Desenvolvedor Full Stack',
     period: 'Jul 2024 – Jul 2026',

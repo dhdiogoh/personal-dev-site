@@ -17,7 +17,7 @@ export default function About() {
   )
 
   return (
-    <section ref={root} className="section section--ink" id="sobre">
+    <section ref={root} className="section section--mint" id="sobre">
       <div className={`wrap ${styles.about}`}>
         <div className={styles.about__text}>
           <p className="label label--sun">Sobre</p>

@@ -6,6 +6,7 @@ import type { DemoId } from '../../types/site'
 export const demos: Partial<Record<DemoId, LazyExoticComponent<ComponentType>>> = {
   whatsapp: lazy(() => import('./whatsapp/WhatsappDemo')),
   profundo: lazy(() => import('./profundo/ProfundoDemo')),
+  fila: lazy(() => import('./fila/FilaDemo')),
   clunk: lazy(() => import('./clunk/ClunkDemo')),
   queroextra: lazy(() => import('./queroextra/QueroExtraDemo')),
 }

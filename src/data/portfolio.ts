@@ -58,6 +58,17 @@ export const caseStudies: CaseStudy[] = [
     demo: 'whatsapp',
   },
   {
+    name: 'Fila de atendimento com WhatsApp',
+    context: 'Evento da Link Church · cadastro, chamada e avaliação',
+    problem:
+      'Em um evento com muita gente querendo ser atendida, era preciso organizar a ordem sem fila física e avisar cada pessoa na hora certa.',
+    built:
+      'Cadastro por QR Code, confirmação e chamada de vez pelo WhatsApp e painel do coordenador com semáforo de tempo (0 a 5, 5 a 10 e mais de 10 minutos), check-in e avaliação ao final. Supabase com Postgres, Auth, Realtime, Edge Functions e Database Webhooks, e WhatsApp Cloud API oficial da Meta com templates Utility e envio em lote respeitando o rate limit. Feito com Claude Code.',
+    stack: ['React', 'Vite', 'TypeScript', 'Supabase (PostgreSQL)', 'Edge Functions', 'WhatsApp Cloud API', 'Claude Code'],
+    result: '101 inscritos em 2 dias, 85 atendidos (84% de comparecimento) e 97% de aprovação do formato.',
+    demo: 'fila',
+  },
+  {
     name: 'QueroExtra',
     context: 'Marketplace com Pix, split e custódia',
     problem:

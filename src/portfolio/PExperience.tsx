@@ -10,7 +10,7 @@ export default function PExperience() {
       <div className="wrap">
         <header className="section__head">
           <p className="label">Experiência</p>
-          <h2 className="h2">Onde eu trabalhei</h2>
+          <h2 className="h2">Minha jornada</h2>
         </header>
         <ol className={s.timeline}>
           {experience.map((e) => (

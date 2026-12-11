@@ -1,9 +1,11 @@
-import { stackGroups } from '../data/portfolio'
+import { stackGroups, stackMain } from '../data/portfolio'
 import { useReveal } from './useReveal'
 import s from './Portfolio.module.css'
 
+const ICONS = 'https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons'
+
 export default function PStack() {
-  const root = useReveal(`.${s.group}`)
+  const root = useReveal(`.${s.tools}, .${s.more}`)
 
   return (
     <section ref={root} className="section section--cream" id="stack">
@@ -12,23 +14,29 @@ export default function PStack() {
           <p className="label">Stack</p>
           <h2 className="h2">Com o que eu trabalho</h2>
         </header>
-        <div className={s.stack}>
-          {stackGroups.map((g) => (
-            <div key={g.title} className={s.group}>
-              <h3 className={`${s.group__title} cond`}>{g.title}</h3>
-              <ul className="chips">
-                {g.items.map((t) => <li key={t} className="tag cond">{t}</li>)}
-              </ul>
-              {g.aside && (
-                <div className={s.aside}>
-                  <p className={`${s.aside__note} cond`}>{g.aside.note}</p>
-                  <ul className="chips">
-                    {g.aside.items.map((t) => <li key={t} className={`tag cond ${s.tag__dashed}`}>{t}</li>)}
-                  </ul>
-                </div>
-              )}
-            </div>
+        <ul className={s.tools}>
+          {stackMain.map((t) => (
+            <li key={t.name} className={s.tool}>
+              <img src={`${ICONS}/${t.icon}.svg`} alt="" width={36} height={36} loading="lazy" decoding="async" />
+              <span className="cond">{t.name}</span>
+            </li>
           ))}
+        </ul>
+        <div className={s.more}>
+          <p className={`${s.more__title} cond`}>Também no dia a dia</p>
+          <dl className={s.more__list}>
+            {stackGroups.map((g) => (
+              <div key={g.title} className={s.more__row}>
+                <dt className="cond">{g.title}</dt>
+                <dd>
+                  {g.items.map((t) => <span key={t} className={`tag cond ${s.tag__sm}`}>{t}</span>)}
+                  {g.aside?.items.map((t) => (
+                    <span key={t} className={`tag cond ${s.tag__sm} ${s.tag__dashed}`} title={g.aside?.note}>{t} · {g.aside?.note}</span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

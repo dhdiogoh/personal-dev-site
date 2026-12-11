@@ -85,6 +85,12 @@ export interface CaseStudy {
 
 export type DemoId = 'whatsapp' | 'fila' | 'clunk' | 'queroextra' | 'profundo' | 'nodepy'
 
+export interface StackTool {
+  name: string
+  /** slug do simple-icons */
+  icon: string
+}
+
 export interface StackGroup {
   title: string
   items: string[]

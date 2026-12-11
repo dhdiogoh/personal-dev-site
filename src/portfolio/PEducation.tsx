@@ -4,7 +4,15 @@ import { useReveal } from './useReveal'
 import a from '../components/About.module.css'
 import s from './Portfolio.module.css'
 
-// Cartões no estilo da "Ficha técnica" da home (reaproveita About.module.css).
+const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+
+// Nível de 1 a 6 na escala europeia (nativo = 6).
+function level(text: string) {
+  const i = CEFR.findIndex((c) => text.startsWith(c))
+  return i >= 0 ? i + 1 : 6
+}
+
+// Cartões no estilo da "Ficha técnica" da home, lado a lado e com a mesma altura.
 export default function PEducation() {
   const root = useReveal(`.${a.spec}`)
 
@@ -16,27 +24,37 @@ export default function PEducation() {
           <h2 className="h2">Formação e idiomas</h2>
         </header>
         <div className={s.edu}>
-          <article className={a.spec}>
+          <article className={`${a.spec} ${s.edu__card}`}>
             <div className={a.spec__head}>
               <h3 className={s.spec__title}>Formação</h3>
               <Logo />
             </div>
-            <dl className={a.spec__list}>
-              <div><dt>Curso</dt><dd>{education.course}</dd></div>
-              <div><dt>Onde</dt><dd>{education.school}</dd></div>
-              <div><dt>Período</dt><dd>{education.period}</dd></div>
-            </dl>
+            <div className={s.edu__body}>
+              <p className={s.edu__big}>{education.course}</p>
+              <p className={`${s.edu__meta} cond`}>{education.school} · {education.period}</p>
+            </div>
           </article>
-          <article className={a.spec}>
+          <article className={`${a.spec} ${s.edu__card}`}>
             <div className={a.spec__head}>
               <h3 className={s.spec__title}>Idiomas</h3>
               <Logo />
             </div>
-            <dl className={a.spec__list}>
-              {languages.map(([lang, level]) => (
-                <div key={lang}><dt>{lang}</dt><dd>{level}</dd></div>
-              ))}
-            </dl>
+            <ul className={s.langs}>
+              {languages.map(([lang, desc]) => {
+                const n = level(desc)
+                return (
+                  <li key={lang} className={s.lang}>
+                    <div className={s.lang__top}>
+                      <b className="cond">{lang}</b>
+                      <span>{desc}</span>
+                    </div>
+                    <div className={s.lang__bar} role="img" aria-label={`${lang}: nível ${n} de 6`}>
+                      {CEFR.map((c, i) => <span key={c} className={i < n ? s.lang__on : ''} />)}
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
           </article>
         </div>
       </div>

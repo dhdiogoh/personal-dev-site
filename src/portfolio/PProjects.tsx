@@ -41,7 +41,7 @@ export default function PProjects() {
         <header className={`section__head ${s.head__row}`}>
           <div>
             <p className="label">Projetos</p>
-            <h2 className="h2">O que eu construí</h2>
+            <h2 className="h2">Projetos em destaque</h2>
           </div>
         </header>
       </div>

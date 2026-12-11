@@ -24,13 +24,14 @@ export const about =
 export const experience: Experience[] = [
   {
     company: 'Freelancer',
-    role: 'Desenvolvedor Full Stack e IA',
+    role: 'Desenvolvedor Full Stack',
     period: 'Jul 2026 – Atual',
     bullets: [
-      'Atuo de forma independente em projetos com IA, agentes e automação, e em aplicações full stack, da conversa com o negócio ao deploy.',
-      'Disponível para novas oportunidades, em vaga remota ou projetos.',
+      'Desenvolvi para a Link Church um sistema de fila com WhatsApp para atendimentos em evento: cadastro por QR Code, painel em tempo real para o coordenador e avisos automáticos pela WhatsApp Cloud API oficial.',
+      'Resultado: em 2 dias, 101 inscritos, 84% de comparecimento e 97% de aprovação do formato.',
+      'Entreguei o e-commerce da Nutriamazon na Nuvemshop.',
     ],
-    tags: ['Python', 'TypeScript', 'React', 'Node.js', 'LangChain'],
+    tags: ['React', 'TypeScript', 'Supabase', 'WhatsApp Cloud API', 'Nuvemshop'],
   },
   {
     company: 'Bermax',

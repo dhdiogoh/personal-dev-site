@@ -80,8 +80,6 @@
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
 }
 .cards::-webkit-scrollbar { display: none; }
-.cards {
-}
 .card {
   flex: 0 0 min(380px, 82vw); scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden;
   background: var(--cream); color: var(--ink); border: var(--line); border-radius: var(--radius);

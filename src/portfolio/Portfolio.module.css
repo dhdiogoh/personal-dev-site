@@ -56,14 +56,17 @@
 
 /* Projetos: carrossel de cards ---------------------------------------------- */
 .head__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
-.arrows { display: flex; gap: 10px; flex: none; }
+.rail { position: relative; }
 .arrow {
-  width: 52px; height: 52px; border-radius: 50%; border: var(--line); background: var(--cream); color: var(--ink);
+  position: absolute; z-index: 2; top: 120px; width: 56px; height: 56px; border-radius: 50%; border: var(--line); background: var(--accent); color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink); font-weight: 800;
   font-size: 22px; line-height: 1; display: grid; place-items: center;
   transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease);
 }
-.arrow:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); background: var(--accent); }
-.arrow:disabled { opacity: 0.35; cursor: default; }
+.arrowPrev { left: max(8px, calc(var(--gutter) - 28px)); }
+.arrowNext { right: max(8px, calc(var(--gutter) - 28px)); }
+.arrow:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.arrow:disabled { opacity: 0; pointer-events: none; }
 
 .cards {
   list-style: none; margin: 0; padding: 4px var(--gutter) 28px; display: flex; align-items: stretch; gap: 20px;
@@ -97,8 +100,7 @@
 @media (prefers-reduced-motion: reduce) { .cover__btn, .arrow { transition: none; } }
 
 @media (max-width: 900px) {
-  .arrow { width: 44px; height: 44px; }
-  .head__row { align-items: flex-end; }
+  .arrow { width: 46px; height: 46px; top: 90px; }
 }
 
 /* Stack -------------------------------------------------------------------- */

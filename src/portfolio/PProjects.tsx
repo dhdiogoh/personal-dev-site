@@ -43,12 +43,11 @@ export default function PProjects() {
             <p className="label">Projetos</p>
             <h2 className="h2">O que eu construí</h2>
           </div>
-          <div className={s.arrows}>
-            <button type="button" className={s.arrow} onClick={() => go(-1)} disabled={edge.start} aria-label="Projeto anterior">←</button>
-            <button type="button" className={s.arrow} onClick={() => go(1)} disabled={edge.end} aria-label="Próximo projeto">→</button>
-          </div>
         </header>
       </div>
+      <div className={s.rail}>
+      <button type="button" className={`${s.arrow} ${s.arrowPrev}`} onClick={() => go(-1)} disabled={edge.start} aria-label="Projeto anterior">←</button>
+      <button type="button" className={`${s.arrow} ${s.arrowNext}`} onClick={() => go(1)} disabled={edge.end} aria-label="Próximo projeto">→</button>
       <ol
         ref={track}
         className={s.cards}
@@ -88,6 +87,7 @@ export default function PProjects() {
           </li>
         ))}
       </ol>
+      </div>
       {open && hasDemo(open.demo) && (
         <Suspense fallback={null}>
           <DemoModal id={open.demo} title={open.name} onClose={() => setOpen(null)} />

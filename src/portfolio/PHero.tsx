@@ -22,7 +22,8 @@ export default function PHero() {
       const img = root.current!.querySelector(`${q('hero__portrait')} img`)!
 
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } })
-      tl        .from(img, { yPercent: 18, opacity: 0, duration: 1.2 })
+      tl
+        .from(img, { yPercent: 18, opacity: 0, duration: 1.2 })
         .from(q('hero__card'), { y: 40, opacity: 0, duration: 0.9 }, 0.15)
         .from('[data-ch]', { yPercent: 110, rotate: (i: number) => (i % 2 ? 12 : -12), duration: 0.9, stagger: 0.07, ease: 'back.out(2)' }, 0.35)
         .from(`${q('hero__intro')}, ${q('hero__actions')}`, { y: 16, opacity: 0, duration: 0.7, stagger: 0.08 }, 0.7)

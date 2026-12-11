@@ -4,8 +4,8 @@ import { demos } from './registry'
 import s from './Demo.module.css'
 
 // Tamanho "real" em que a demo é desenhada antes de ser reduzida para caber na capa.
-const W = 960
-const H = 600
+const W = 800
+const H = 500
 
 /**
  * Capa do card: a própria demo, parada na primeira tela, em miniatura e sem interação.

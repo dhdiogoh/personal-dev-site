@@ -2,9 +2,9 @@
 
 .split {
   flex: 1 1 auto; min-height: 0; width: 100%; max-width: 1180px; margin: 0 auto; display: grid;
-  grid-template-columns: minmax(420px, 1fr) minmax(280px, 340px); gap: 28px; align-items: center;
+  grid-template-columns: minmax(420px, 1fr) minmax(280px, 340px); gap: 20px; align-items: center;
 }
-.devCol { height: 100%; }
+.devCol { height: 100%; padding: 0 6%; }
 .mobileOnly { display: none; }
 
 /* Tokens do app (valores do tema do produto) */
@@ -134,7 +134,7 @@
 
 /* Painel "por trás" */
 .panel {
-  align-self: stretch; min-height: 0; overflow-y: auto; padding: 18px 20px; border-radius: var(--radius, 16px);
+  align-self: stretch; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgb(245 241 232 / 0.22) transparent; scrollbar-gutter: stable; padding: 18px 20px; border-radius: var(--radius, 16px);
   background: rgb(245 241 232 / 0.06); border: 1px solid rgb(245 241 232 / 0.14); display: flex; flex-direction: column; gap: 14px;
 }
 .panel__label { margin: 0; font-size: 13px; letter-spacing: 0.08em; opacity: 0.7; }
@@ -153,6 +153,7 @@
 @keyframes lineIn { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 760px) {
+  .devCol { padding: 0; }
   .mobileOnly { display: inline-flex; }
   .split { grid-template-columns: 1fr; gap: 0; }
   .split[data-view='app'] .panel { display: none; }

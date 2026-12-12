@@ -74,12 +74,12 @@ export const experience: Experience[] = [
 export const caseStudies: CaseStudy[] = [
   {
     name: 'Agentes de IA no WhatsApp',
-    context: '5 agentes com RAG em produção · Bermax',
-    problem: 'Atendimento comercial manual, com leads chegando ao time de vendas sem nenhuma triagem.',
+    context: 'Grupo Sinop · feito na Bermax',
+    problem: 'Imobiliária com vários empreendimentos e leads chegando ao comercial sem triagem nem resposta rápida.',
     built:
-      '5 agentes com RAG, guardrails e mascaramento de PII, um container por agente, fila no Redis e integração ao CRM.',
+      '5 agentes no WhatsApp, um por empreendimento, com RAG própria: tiram dúvidas, qualificam e passam o lead ao corretor no CRM.',
     stack: ['Python', 'LangChain', 'APIs de LLM', 'RAG', 'Redis', 'CRM Kommo API', 'Docker'],
-    result: 'Triagem e transferência automática de leads qualificados para o time comercial, aumentando as vendas.',
+    result: 'Corretores pararam de receber lead frio, a resposta ficou mais rápida e as vendas subiram.',
     demo: 'whatsapp',
   },
   {
@@ -95,11 +95,11 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     name: 'QueroExtra',
-    context: 'Marketplace com Pix, split e custódia',
+    context: 'Marketplace de freelancers · Bermax',
     problem:
       'Freelancers de foodservice sem garantia de receber e empresas sem um jeito confiável de contratar.',
     built:
-      'Responsável técnico da arquitetura ao deploy, com fluxo de Pix, split e custódia e idempotência nos webhooks.',
+      'Marketplace em que empresas publicam vagas para eventos e freelancers se candidatam, com pagamento via Pix em custódia.',
     stack: ['React', 'Node.js', 'TypeScript', 'Supabase (PostgreSQL)', 'OAuth2/JWT', 'Pix', 'Playwright', 'Claude Code'],
     result: 'Pagamento garantido para freelancers e empresas, com saque no mesmo dia do evento.',
     demo: 'queroextra',
@@ -110,7 +110,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       'A agência gerenciava tudo no ClickUp, sem permissão por módulo nem isolamento entre clientes.',
     built:
-      'SaaS multi-tenant com isolamento em três camadas (tenant_id, RLS e Edge Functions), Stripe e testes no CI/CD.',
+      'Plataforma SaaS para a agência gerenciar projetos e clientes, com permissão por módulo e os dados de cada cliente isolados.',
     stack: ['Next.js', 'React', 'TypeScript', 'React Query', 'shadcn/ui', 'PostgreSQL', 'Supabase', 'Stripe', 'Jest', 'Playwright'],
     result: 'Substituiu o ClickUp na gestão interna e de clientes da agência.',
     demo: 'clunk',

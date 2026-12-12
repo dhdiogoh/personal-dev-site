@@ -26,7 +26,7 @@ const steps: DemoStep[] = [
   { title: 'Novo projeto', caption: 'Ao criar um projeto, você escolhe o cliente e os processos. O Clunk gera as tarefas sozinho e elas já caem no kanban.' },
   { title: 'Central do Cliente', caption: 'Tudo do cliente fica numa central: dados, projetos, documentos, links, senhas, pautas e diário de bordo.' },
   { title: 'Senhas e Acessos', caption: 'Os acessos do cliente ficam na central, com a senha oculta. Toque no olho para revelar. A senha é fictícia.' },
-  { title: 'Criar cargo', caption: 'Em Usuários, a Gestão de Cargos abre um painel lateral. Crie o cargo Social Media, libere os módulos e veja o que ele pode visualizar, criar, editar e excluir em cada um.' },
+  { title: 'Criar cargo', caption: 'Cada cargo tem permissões por módulo. Crie o cargo Social Media: ligue os módulos que ele acessa e defina o que pode visualizar, criar, editar e excluir em cada um.' },
   { title: 'Ver como o cargo', caption: 'Agora veja o sistema como um usuário Social Media: só aparecem os módulos liberados no cargo, e Financeiro, Usuários e Configurações ficam bloqueados.' },
 ]
 
@@ -656,66 +656,33 @@ const PERMS: { mod: string; nav: Nav; ver: string; criar: string; editar: string
 
 const LIBERAR = PERMS.filter((p) => p.ver !== 'Nenhum').map((p) => p.mod)
 
-const EQUIPE: { p: Pessoa; email: string; cargo: string }[] = [
-  { p: { nome: 'Marina Costa', cor: '#FE632F' }, email: 'marina@auroradigital.demo', cargo: 'Administrador' },
-  { p: { nome: 'Lucas Prado', cor: '#6366F1' }, email: 'lucas@auroradigital.demo', cargo: 'Designer' },
-  { p: { nome: 'Bia Fontes', cor: '#10B981' }, email: 'bia@auroradigital.demo', cargo: 'Social Media' },
-  { p: { nome: 'Rafael Lima', cor: '#F59E0B' }, email: 'rafael@auroradigital.demo', cargo: 'Gestor de Tráfego' },
-]
-
-function Usuarios({ mobile, hotCargos, onCargos }: { mobile: boolean; hotCargos: boolean; onCargos: () => void }) {
+function NovoCargo({ on, toggle, mobile, hot }: { on: string[]; toggle: (mod: string) => void; mobile: boolean; hot?: string }) {
   return (
     <div className={s.page}>
-      <Crumbs items={['Gestão', 'Usuários']}>
-        <Hot on={hotCargos} onClick={onCargos} className={s.btnGhost}><Ico name="shield" size={15} />Gestão de Cargos</Hot>
-        {!mobile && <span className={s.btnPrimary}><Ico name="plus" size={15} />Novo Membro</span>}
-      </Crumbs>
-      <div className={s.table}>
-        {!mobile && <div className={`${s.tr} ${s.th} ${s.tr4}`}><span>Membro</span><span>E-mail</span><span>Cargo</span><span>Status</span></div>}
-        {EQUIPE.map((u) => (
-          <div key={u.p.nome} className={`${s.tr} ${mobile ? s.tr2 : s.tr4}`}>
-            <span className={s.inline}><Avatar p={u.p} size={28} /><span><strong>{u.p.nome}</strong>{mobile && <small className={s.sub}>{u.cargo}</small>}</span></span>
-            {!mobile && <span className={s.muted}>{u.email}</span>}
-            {!mobile && <span>{u.cargo}</span>}
-            <span><span className={s.badgeGreen}>Ativo</span></span>
-          </div>
-        ))}
+      <Crumbs items={['Usuários', 'Cargos', 'Novo cargo']} />
+      <div className={s.roleForm}>
+        <label><small className={s.muted}>Nome do cargo</small><span className={s.input}>Social Media</span></label>
+        {!mobile && <label><small className={s.muted}>Descrição</small><span className={s.input}>Conteúdo e redes dos clientes</span></label>}
       </div>
-    </div>
-  )
-}
-
-function CargoDrawer({ on, toggle, hot, saved }: { on: string[]; toggle: (mod: string) => void; hot?: string; saved: boolean }) {
-  const scopes: [string, keyof (typeof PERMS)[number]][] = [['Visualizar', 'ver'], ['Criar', 'criar'], ['Editar', 'editar'], ['Excluir', 'excluir']]
-  return (
-    <div className={`${s.overlay} ${s.overlaySide}`}>
-      <div className={`${s.drawer} ${s.slideIn}`} role="dialog" aria-label="Gestão de Cargos">
-        <div className={s.modal__head}><div><h3>Gestão de Cargos</h3><p className={s.muted}>Crie cargos e defina o que cada um acessa.</p></div><span className={s.iconBtn}><Ico name="x" size={16} /></span></div>
-        <div className={s.drawer__tabs}><span className={s.drawer__tabOn}>Cargos</span><span>Times</span></div>
-        <div className={s.modal__body}>
-          <label className={s.field}><small className={s.muted}>Nome do cargo</small><span className={s.input}><Ico name="shield" size={15} />Social Media</span></label>
-          <p className={s.box__title}>Permissões por Módulo<small className={s.muted}>{on.length} de {PERMS.length} liberados</small></p>
-          {PERMS.map((p) => {
-            const ligado = on.includes(p.mod)
-            return (
-              <div key={p.mod} className={`${s.permCard} ${ligado ? s.permCardOn : ''}`}>
-                <div className={s.permCard__head}>
-                  <strong>{p.mod}</strong>
-                  <Hot on={hot === p.mod} onClick={() => toggle(p.mod)} className={`${s.sw} ${ligado ? s.swOn : ''}`} label={`Acessar ${p.mod}`}><i /></Hot>
-                </div>
-                {ligado && (
-                  <div className={s.permCard__scopes}>
-                    {scopes.map(([lbl, k]) => {
-                      const v = p[k] as string
-                      return <span key={lbl}><small>{lbl}</small><b className={v === 'Nenhum' ? s.muted : v === 'Todos' ? s.permAll : s.permOwn}>{v}</b></span>
-                    })}
-                  </div>
-                )}
-              </div>
-            )
-          })}
+      <div className={s.table}>
+        <div className={`${s.tr} ${s.th} ${mobile ? s.tr2 : s.tr5}`}>
+          <span>Módulo</span><span>Acessar</span>{!mobile && <><span>Visualizar</span><span>Criar</span><span>Editar</span><span>Excluir</span></>}
         </div>
-        <div className={s.modal__foot}><span className={s.btnGhost}>Cancelar</span><span className={s.btnPrimary}>{saved ? <><Ico name="check" size={15} />Cargo salvo</> : 'Salvar cargo'}</span></div>
+        {PERMS.map((p) => {
+          const ligado = on.includes(p.mod)
+          const vals = [p.ver, p.criar, p.editar, p.excluir]
+          const cls = (v: string) => (!ligado || v === 'Nenhum' ? s.muted : v === 'Todos' ? s.permAll : s.permOwn)
+          return (
+            <div key={p.mod} className={`${s.tr} ${mobile ? s.tr2 : s.tr5} ${ligado ? '' : s.rowOff}`}>
+              <span>
+                <strong>{p.mod}</strong>
+                {mobile && <small className={s.sub}>{ligado ? `Visualizar: ${p.ver} · Criar: ${p.criar} · Editar: ${p.editar}` : 'Sem acesso'}</small>}
+              </span>
+              <Hot on={hot === p.mod} onClick={() => toggle(p.mod)} className={`${s.sw} ${ligado ? s.swOn : ''}`} label={`Acesso ao módulo ${p.mod}`}><i /></Hot>
+              {!mobile && vals.map((v, i) => <span key={i} className={cls(v)}>{ligado ? v : '—'}</span>)}
+            </div>
+          )
+        })}
       </div>
     </div>
   )
@@ -769,7 +736,6 @@ function Scene({ ctl, mobile }: { ctl: DemoController; mobile: boolean }) {
   const [cTab, setCTab] = useState<CTab>(index === 4 ? 'senhas' : 'dados')
   const [shown, setShown] = useState<boolean[]>(() => ACESSOS.map(() => false))
   const [mods, setMods] = useState<string[]>([])
-  const [drawer, setDrawer] = useState(false)
   const [social, setSocial] = useState(false)
   const [toast, setToast] = useState<ReactNode>(null)
   const timers = useRef<number[]>([])
@@ -837,18 +803,16 @@ function Scene({ ctl, mobile }: { ctl: DemoController; mobile: boolean }) {
       break
     }
     case 5: {
-      title = 'Gestão de Usuários'; nav = 'usuarios'
+      title = 'Cargos'; nav = 'usuarios'
       const toggle = (mod: string) => setMods((m) => (m.includes(mod) ? m.filter((x) => x !== mod) : [...m, mod]))
       const falta = LIBERAR.filter((m) => !mods.includes(m))
-      const openDrawer = () => setDrawer(true)
       const save = () => {
         setDone(true)
         notify(<>Cargo <strong>Social Media</strong> criado com {mods.length} módulos liberados.</>)
       }
       const liberar = () => falta.forEach((m, i) => later(() => setMods((x) => (x.includes(m) ? x : [...x, m])), i * 260))
-      content = <Usuarios mobile={mobile} hotCargos={!drawer} onCargos={openDrawer} />
-      if (drawer) overlay = <CargoDrawer on={mods} toggle={toggle} hot={done ? undefined : falta[0]} saved={done} />
-      if (!done) action = !drawer ? { label: 'Gestão de Cargos', onClick: openDrawer } : falta.length ? { label: 'Liberar módulos', onClick: liberar } : { label: 'Salvar cargo', onClick: save }
+      content = <NovoCargo on={mods} toggle={toggle} mobile={mobile} hot={done ? undefined : falta[0]} />
+      if (!done) action = falta.length ? { label: 'Liberar módulos', onClick: liberar } : { label: 'Salvar cargo', onClick: save }
       break
     }
     case 6: {

@@ -1,12 +1,20 @@
 import { experience } from '../data/portfolio'
 import { useReveal } from './useReveal'
 import s from './Portfolio.module.css'
+import FloatingLogos, { type FloatLogo } from './FloatingLogos'
+
+const LOGOS: FloatLogo[] = [
+  { icon: 'docker', x: '93%', y: '12%', size: 56, tone: 'green', rot: 8, mobile: true },
+  { icon: 'nextdotjs', x: '2.5%', y: '55%', size: 54, tone: 'ink', rot: -4 },
+  { icon: 'nodedotjs', x: '91%', y: '80%', size: 58, tone: 'sun', rot: -10 },
+]
 
 export default function PExperience() {
   const root = useReveal(`.${s.tl}`)
 
   return (
-    <section ref={root} className="section section--cream section--tight" id="experiencia">
+    <section ref={root} className="fl-host section section--cream section--tight" id="experiencia">
+      <FloatingLogos logos={LOGOS} />
       <div className="wrap">
         <header className="section__head">
           <p className="label">Experiência</p>

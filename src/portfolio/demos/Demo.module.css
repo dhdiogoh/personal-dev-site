@@ -129,8 +129,8 @@
 }
 
 /* Capa dos cards: a demo em miniatura, sem barra de passos e sem clique. */
-.preview { position: absolute; inset: 0; overflow: hidden; background: #12875a url('/assets/demo-bg.svg') center / cover no-repeat; color: var(--cream); pointer-events: none; user-select: none; }
-.preview__inner { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; transform-origin: 0 0; }
+.preview { position: absolute; inset: 0; overflow: hidden; background: #12875a url('/assets/demo-bg.svg') center / cover no-repeat; color: var(--cream); pointer-events: none; user-select: none; contain: layout paint style; }
+.preview__inner { will-change: transform; position: absolute; top: 0; left: 0; display: flex; flex-direction: column; transform-origin: 0 0; }
 .preview .bar, .preview .pulse { display: none; }
 .preview .stage { padding-bottom: 16px; }
 /* Na capa aparece só o aparelho: sem o painel "por trás" e sem os botões de alternar. */

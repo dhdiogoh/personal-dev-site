@@ -142,6 +142,7 @@ export const caseStudies: CaseStudy[] = [
 export const stackMain: StackTool[] = [
   { name: 'Python', icon: 'python' },
   { name: 'TypeScript', icon: 'typescript' },
+  { name: 'JavaScript', icon: 'javascript' },
   { name: 'Node.js', icon: 'nodedotjs' },
   { name: 'NestJS', icon: 'nestjs', note: 'em estudo' },
   { name: 'React', icon: 'react' },
@@ -149,7 +150,6 @@ export const stackMain: StackTool[] = [
   { name: 'Flask', icon: 'flask' },
   { name: 'LangChain', icon: 'langchain' },
   { name: 'OpenAI', icon: 'openai' },
-  { name: 'Anthropic', icon: 'anthropic' },
   { name: 'Claude Code', icon: 'claude' },
   { name: 'PostgreSQL', icon: 'postgresql' },
   { name: 'Supabase', icon: 'supabase' },

@@ -1,0 +1,11 @@
+/* Camada decorativa atrás do conteúdo. O conteúdo da seção sobe com .fl-host > .wrap (tokens.css). */
+.layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.logo { position: absolute; display: none; opacity: .16; will-change: transform; }
+.float { display: block; width: 100%; height: 100%; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.tone_green { color: var(--green); }
+.tone_sun { color: var(--accent); opacity: .22; }
+.tone_ink { color: var(--ink); opacity: .1; }
+.tone_light { color: #fff; opacity: .14; }
+.mobile { display: block; opacity: .1; }
+@media (min-width: 768px) { .logo { display: block; } .mobile { opacity: .16; } }
+@media (prefers-reduced-motion: reduce) { .logo { will-change: auto; } }

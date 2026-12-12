@@ -53,7 +53,6 @@ export default function PProjects() {
         className={s.cards}
         onScroll={update}
         aria-label="Projetos"
-        data-lenis-prevent
       >
         {caseStudies.map((p, i) => (
           <li key={p.name} className={s.card}>

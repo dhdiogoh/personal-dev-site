@@ -18,7 +18,7 @@ export type {
 
 export const profile: Profile = {
   name: 'Diogo Henrique',
-  role: 'Desenvolvedor Full Stack & Engenheiro de IA',
+  role: 'Desenvolvedor Full Stack e IA',
   city: 'Belém do Pará, BR',
   email: 'diiogoh04@gmail.com',
   whatsapp: '5591981134890',

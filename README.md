@@ -1,6 +1,6 @@
 # personal-dev-site
 
-Site pessoal de **Diogo Henrique**, desenvolvedor full stack e engenheiro de IA em Belém do Pará.
+Site pessoal de **Diogo Henrique**, desenvolvedor full stack e IA em Belém do Pará.
 Não é um portfólio com CV: é uma página que vende serviços (plataformas, agentes de IA, automações, SaaS,
 e-commerce e landing pages) e termina em um **pré-briefing de 3 passos** que grava o lead no Supabase.
 

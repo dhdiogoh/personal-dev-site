@@ -32,7 +32,7 @@ export default function About() {
             <Logo />
           </div>
           <dl className={styles.spec__list}>
-            <div><dt>Função</dt><dd>Full Stack & Engenheiro de IA</dd></div>
+            <div><dt>Função</dt><dd>Full Stack e IA</dd></div>
             <div><dt>Base</dt><dd>Belém do Pará, BR</dd></div>
             <div><dt>Formação</dt><dd>ADS · UNAMA (dez/2026)</dd></div>
             <div><dt>Idiomas</dt><dd>Português · Inglês B1</dd></div>

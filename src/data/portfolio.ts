@@ -9,7 +9,7 @@ export const cvUrl = '/Diogo_Henrique_Silva_CV.pdf'
 
 export const person = {
   name: 'Diogo Henrique Silva',
-  role: 'Engenheiro de IA e Desenvolvedor Full Stack',
+  role: 'Desenvolvedor Full Stack e IA',
   location: 'Belém, Pará, Brasil',
   pitch:
     'Construo agentes de IA e aplicações full stack que rodam em produção, com testes e CI/CD desde o primeiro dia.',

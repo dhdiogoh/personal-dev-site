@@ -26,7 +26,7 @@ const steps: DemoStep[] = [
   { title: 'Novo projeto', caption: 'Ao criar um projeto, você escolhe o cliente e os processos. O Clunk gera as tarefas sozinho e elas já caem no kanban.' },
   { title: 'Central do Cliente', caption: 'Tudo do cliente fica numa central: dados, projetos, documentos, links, senhas, pautas e diário de bordo.' },
   { title: 'Senhas e Acessos', caption: 'Os acessos do cliente ficam na central, com a senha oculta. Toque no olho para revelar. A senha é fictícia.' },
-  { title: 'Criar cargo', caption: 'Cada cargo tem permissões por módulo. Crie o cargo Social Media: ligue os módulos que ele acessa e veja o que pode ver, criar e editar em cada um.' },
+  { title: 'Criar cargo', caption: 'Cada cargo tem permissões por módulo. Crie o cargo Social Media: ligue os módulos que ele acessa e defina o que pode visualizar, criar, editar e excluir em cada um.' },
   { title: 'Ver como o cargo', caption: 'Agora veja o sistema como um usuário Social Media: só aparecem os módulos liberados no cargo, e Financeiro, Usuários e Configurações ficam bloqueados.' },
 ]
 
@@ -644,14 +644,14 @@ function Senhas({ shown, toggle, hot, onCopy }: { shown: boolean[]; toggle: (i: 
    Novo cargo (permissões por módulo) e Financeiro (ver como o cargo)
    -------------------------------------------------------------------------- */
 
-const PERMS: { mod: string; nav: Nav; ver: string; criar: string; editar: string }[] = [
-  { mod: 'Produção', nav: 'producao', ver: 'Todos', criar: 'Todos', editar: 'Só os próprios' },
-  { mod: 'Templates', nav: 'templates', ver: 'Todos', criar: 'Nenhum', editar: 'Nenhum' },
-  { mod: 'Clientes', nav: 'clientes', ver: 'Todos', criar: 'Nenhum', editar: 'Nenhum' },
-  { mod: 'Projetos', nav: 'projetos', ver: 'Todos', criar: 'Nenhum', editar: 'Só os próprios' },
-  { mod: 'Financeiro', nav: 'financeiro', ver: 'Nenhum', criar: 'Nenhum', editar: 'Nenhum' },
-  { mod: 'Usuários', nav: 'usuarios', ver: 'Nenhum', criar: 'Nenhum', editar: 'Nenhum' },
-  { mod: 'Configurações', nav: 'configuracoes', ver: 'Nenhum', criar: 'Nenhum', editar: 'Nenhum' },
+const PERMS: { mod: string; nav: Nav; ver: string; criar: string; editar: string; excluir: string }[] = [
+  { mod: 'Produção', nav: 'producao', ver: 'Todos', criar: 'Todos', editar: 'Apenas Próprio', excluir: 'Apenas Próprio' },
+  { mod: 'Clientes', nav: 'clientes', ver: 'Todos', criar: 'Nenhum', editar: 'Nenhum', excluir: 'Nenhum' },
+  { mod: 'Projetos', nav: 'projetos', ver: 'Todos', criar: 'Nenhum', editar: 'Apenas Próprio', excluir: 'Nenhum' },
+  { mod: 'Templates', nav: 'templates', ver: 'Todos', criar: 'Nenhum', editar: 'Nenhum', excluir: 'Nenhum' },
+  { mod: 'Financeiro', nav: 'financeiro', ver: 'Nenhum', criar: 'Nenhum', editar: 'Nenhum', excluir: 'Nenhum' },
+  { mod: 'Usuários', nav: 'usuarios', ver: 'Nenhum', criar: 'Nenhum', editar: 'Nenhum', excluir: 'Nenhum' },
+  { mod: 'Configurações', nav: 'configuracoes', ver: 'Nenhum', criar: 'Nenhum', editar: 'Nenhum', excluir: 'Nenhum' },
 ]
 
 const LIBERAR = PERMS.filter((p) => p.ver !== 'Nenhum').map((p) => p.mod)
@@ -666,17 +666,17 @@ function NovoCargo({ on, toggle, mobile, hot }: { on: string[]; toggle: (mod: st
       </div>
       <div className={s.table}>
         <div className={`${s.tr} ${s.th} ${mobile ? s.tr2 : s.tr5}`}>
-          <span>Módulo</span><span>Acesso</span>{!mobile && <><span>Ver</span><span>Criar</span><span>Editar</span></>}
+          <span>Módulo</span><span>Acessar</span>{!mobile && <><span>Visualizar</span><span>Criar</span><span>Editar</span><span>Excluir</span></>}
         </div>
         {PERMS.map((p) => {
           const ligado = on.includes(p.mod)
-          const vals = [p.ver, p.criar, p.editar]
+          const vals = [p.ver, p.criar, p.editar, p.excluir]
           const cls = (v: string) => (!ligado || v === 'Nenhum' ? s.muted : v === 'Todos' ? s.permAll : s.permOwn)
           return (
             <div key={p.mod} className={`${s.tr} ${mobile ? s.tr2 : s.tr5} ${ligado ? '' : s.rowOff}`}>
               <span>
                 <strong>{p.mod}</strong>
-                {mobile && <small className={s.sub}>{ligado ? `Ver: ${p.ver} · Criar: ${p.criar} · Editar: ${p.editar}` : 'Sem acesso'}</small>}
+                {mobile && <small className={s.sub}>{ligado ? `Visualizar: ${p.ver} · Criar: ${p.criar} · Editar: ${p.editar}` : 'Sem acesso'}</small>}
               </span>
               <Hot on={hot === p.mod} onClick={() => toggle(p.mod)} className={`${s.sw} ${ligado ? s.swOn : ''}`} label={`Acesso ao módulo ${p.mod}`}><i /></Hot>
               {!mobile && vals.map((v, i) => <span key={i} className={cls(v)}>{ligado ? v : '—'}</span>)}
@@ -707,15 +707,15 @@ function Financeiro({ social }: { social: boolean }) {
         <span className={s.denied__icon}><Ico name="lock" size={26} /></span>
         <div><h3>Acesso restrito</h3><p className={s.muted}>O cargo Social Media não tem acesso ao módulo Financeiro. Fale com um administrador da agência.</p></div>
       </div>
-      <p className={s.box__title}>Permissões do cargo Social Media</p>
+      <p className={s.box__title}>Permissões por Módulo · cargo Social Media</p>
       <div className={s.table}>
-        <div className={`${s.tr} ${s.th} ${s.tr4}`}><span>Módulo</span><span>Ver</span><span>Criar</span><span>Editar</span></div>
+        <div className={`${s.tr} ${s.th} ${s.trP}`}><span>Módulo</span><span>Visualizar</span><span>Criar</span><span>Editar</span><span>Excluir</span></div>
         {PERMS.map((p) => {
           const off = p.ver === 'Nenhum'
           return (
-            <div key={p.mod} className={`${s.tr} ${s.tr4} ${off ? s.rowOff : ''}`}>
+            <div key={p.mod} className={`${s.tr} ${s.trP} ${off ? s.rowOff : ''}`}>
               <span className={s.inline}>{off ? <Ico name="lock" size={14} /> : <Ico name="check" size={14} className={s.ok} />}<strong>{p.mod}</strong></span>
-              {[p.ver, p.criar, p.editar].map((v, i) => <span key={i} className={v === 'Nenhum' ? s.muted : v === 'Todos' ? s.permAll : s.permOwn}>{v}</span>)}
+              {[p.ver, p.criar, p.editar, p.excluir].map((v, i) => <span key={i} className={v === 'Nenhum' ? s.muted : v === 'Todos' ? s.permAll : s.permOwn}>{v}</span>)}
             </div>
           )
         })}

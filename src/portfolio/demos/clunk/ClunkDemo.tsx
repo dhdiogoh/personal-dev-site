@@ -21,7 +21,7 @@ import {
    -------------------------------------------------------------------------- */
 
 const steps: DemoStep[] = [
-  { title: 'Produção', caption: 'As tarefas de todos os clientes num lugar só, separadas por status e prioridade. Toque em "Ver Delegadas" para ver o que você passou para o time.' },
+  { title: 'Produção', caption: 'As tarefas de cada processo e produto da agência num lugar só, separadas por status e prioridade. Toque em "Ver Delegadas" para ver o que você passou para o time.' },
   { title: 'Templates', caption: 'Cada processo da agência vira um template com etapas e checklist. Abra o de onboarding de cliente.' },
   { title: 'Novo projeto', caption: 'Ao criar um projeto, você escolhe o cliente e os processos. O Clunk gera as tarefas sozinho e elas já caem no kanban.' },
   { title: 'Central do Cliente', caption: 'Tudo do cliente fica numa central: dados, projetos, documentos, links, senhas, pautas e diário de bordo.' },

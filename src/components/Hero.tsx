@@ -91,7 +91,7 @@ export default function Hero() {
         </h1>
         <hr className="dash" />
         <p className={styles.hero__intro}>
-          Eu sou o <strong>Diogo Henrique</strong>, desenvolvedor full stack e engenheiro de IA em Belém do Pará.
+          Eu sou o <strong>Diogo Henrique</strong>, desenvolvedor full stack e IA em Belém do Pará.
           Crio plataformas, agentes de IA e automações sob medida que resolvem problema de verdade, da ideia ao lançamento.
         </p>
         <div className={styles.hero__actions}>

@@ -42,7 +42,7 @@ export default function PContact() {
             conversar?
           </h2>
           <p className={c.contact__text}>
-            Estou aberto a oportunidades como Engenheiro de IA e Desenvolvedor Full Stack. Se o seu time precisa de alguém
+            Estou aberto a oportunidades como Desenvolvedor Full Stack e IA. Se o seu time precisa de alguém
             para construir agentes de IA e produtos full stack em produção, me chama.
           </p>
           <a className={`btn btn--ink ${s.contact__cv}`} href={cvUrl} target="_blank" rel="noopener">

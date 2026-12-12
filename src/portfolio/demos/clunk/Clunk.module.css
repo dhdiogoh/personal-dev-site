@@ -314,3 +314,8 @@
 .swOn i { transform: translateX(16px); }
 .trP { grid-template-columns: minmax(0, 1.5fr) 1fr 1fr 1fr 1fr; }
 .appM .trP { grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px 10px; font-size: 11px; }
+.pgTabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--g50); }
+.pgTabs > button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 2px solid transparent !important; font-size: 13px; font-weight: 600; color: var(--g400); }
+.pgTabs > .pgTabOn { color: var(--o); border-bottom-color: var(--o) !important; }
+.timeGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.appM .timeGrid { grid-template-columns: 1fr; }

@@ -26,7 +26,7 @@ const steps: DemoStep[] = [
   { title: 'Novo projeto', caption: 'Ao criar um projeto, você escolhe o cliente e os processos. O Clunk gera as tarefas sozinho e elas já caem no kanban.' },
   { title: 'Central do Cliente', caption: 'Tudo do cliente fica numa central: dados, projetos, documentos, links, senhas, pautas e diário de bordo.' },
   { title: 'Senhas e Acessos', caption: 'Os acessos do cliente ficam na central, com a senha oculta. Toque no olho para revelar. A senha é fictícia.' },
-  { title: 'Criar cargo', caption: 'Cada cargo tem permissões por módulo. Crie o cargo Social Media: ligue os módulos que ele acessa e defina o que pode visualizar, criar, editar e excluir em cada um.' },
+  { title: 'Cargos e times', caption: 'Cada cargo tem permissões por módulo. Crie o cargo Social Media: libere os módulos e o que ele pode visualizar, criar, editar e excluir. Depois veja os times da agência.' },
   { title: 'Ver como o cargo', caption: 'Agora veja o sistema como um usuário Social Media: só aparecem os módulos liberados no cargo, e Financeiro, Usuários e Configurações ficam bloqueados.' },
 ]
 
@@ -656,10 +656,42 @@ const PERMS: { mod: string; nav: Nav; ver: string; criar: string; editar: string
 
 const LIBERAR = PERMS.filter((p) => p.ver !== 'Nenhum').map((p) => p.mod)
 
-function NovoCargo({ on, toggle, mobile, hot }: { on: string[]; toggle: (mod: string) => void; mobile: boolean; hot?: string }) {
+const TIMES: { nome: string; foco: string; membros: Pessoa[] }[] = [
+  { nome: 'Equipe Conteúdo', foco: 'Posts, reels e calendário editorial', membros: [{ nome: 'Bia Fontes', cor: '#10B981' }, { nome: 'Lucas Prado', cor: '#6366F1' }] },
+  { nome: 'Equipe Performance', foco: 'Tráfego pago e relatórios', membros: [{ nome: 'Rafael Lima', cor: '#F59E0B' }, { nome: 'Marina Costa', cor: '#FE632F' }] },
+  { nome: 'Equipe Atendimento', foco: 'Onboarding e contato com o cliente', membros: [{ nome: 'Marina Costa', cor: '#FE632F' }, { nome: 'Bia Fontes', cor: '#10B981' }, { nome: 'Rafael Lima', cor: '#F59E0B' }] },
+]
+
+function Times({ mobile }: { mobile: boolean }) {
+  return (
+    <div className={s.fade}>
+      <div className={s.roleForm}>
+        <label><small className={s.muted}>Novo time</small><span className={`${s.input} ${s.muted}`}>Nome do Time (ex: Equipe Alpha)</span></label>
+        {!mobile && <label><small className={s.muted}>Membros</small><span className={`${s.input} ${s.muted}`}>Selecionar usuários</span></label>}
+      </div>
+      <p className={s.box__title}>Times Cadastrados<small className={s.muted}>{TIMES.length} times</small></p>
+      <div className={s.timeGrid}>
+        {TIMES.map((t) => (
+          <div key={t.nome} className={s.box}>
+            <strong>{t.nome}</strong>
+            <small className={s.muted}>{t.foco}</small>
+            <span className={s.inline}><Avatars list={t.membros} /><small className={s.muted}>{t.membros.length} membros</small></span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function NovoCargo({ on, toggle, mobile, hot, tab, setTab, hotTimes }: { on: string[]; toggle: (mod: string) => void; mobile: boolean; hot?: string; tab: 'cargos' | 'times'; setTab: (t: 'cargos' | 'times') => void; hotTimes: boolean }) {
   return (
     <div className={s.page}>
-      <Crumbs items={['Usuários', 'Cargos', 'Novo cargo']} />
+      <Crumbs items={['Usuários', 'Gestão de Cargos']} />
+      <div className={s.pgTabs}>
+        <Hot onClick={() => setTab('cargos')} className={tab === 'cargos' ? s.pgTabOn : ''}><Ico name="shield" size={14} />Cargos</Hot>
+        <Hot on={hotTimes} onClick={() => setTab('times')} className={tab === 'times' ? s.pgTabOn : ''}><Ico name="users" size={14} />Times</Hot>
+      </div>
+      {tab === 'times' ? <Times mobile={mobile} /> : <>
       <div className={s.roleForm}>
         <label><small className={s.muted}>Nome do cargo</small><span className={s.input}>Social Media</span></label>
         {!mobile && <label><small className={s.muted}>Descrição</small><span className={s.input}>Conteúdo e redes dos clientes</span></label>}
@@ -684,6 +716,7 @@ function NovoCargo({ on, toggle, mobile, hot }: { on: string[]; toggle: (mod: st
           )
         })}
       </div>
+      </>}
     </div>
   )
 }
@@ -736,6 +769,8 @@ function Scene({ ctl, mobile }: { ctl: DemoController; mobile: boolean }) {
   const [cTab, setCTab] = useState<CTab>(index === 4 ? 'senhas' : 'dados')
   const [shown, setShown] = useState<boolean[]>(() => ACESSOS.map(() => false))
   const [mods, setMods] = useState<string[]>([])
+  const [saved, setSaved] = useState(false)
+  const [ptab, setPtab] = useState<'cargos' | 'times'>('cargos')
   const [social, setSocial] = useState(false)
   const [toast, setToast] = useState<ReactNode>(null)
   const timers = useRef<number[]>([])
@@ -803,16 +838,17 @@ function Scene({ ctl, mobile }: { ctl: DemoController; mobile: boolean }) {
       break
     }
     case 5: {
-      title = 'Cargos'; nav = 'usuarios'
+      title = 'Gestão de Cargos'; nav = 'usuarios'
       const toggle = (mod: string) => setMods((m) => (m.includes(mod) ? m.filter((x) => x !== mod) : [...m, mod]))
       const falta = LIBERAR.filter((m) => !mods.includes(m))
       const save = () => {
-        setDone(true)
+        setSaved(true)
         notify(<>Cargo <strong>Social Media</strong> criado com {mods.length} módulos liberados.</>)
       }
+      const pick = (t: 'cargos' | 'times') => { setPtab(t); if (t === 'times' && saved) setDone(true) }
       const liberar = () => falta.forEach((m, i) => later(() => setMods((x) => (x.includes(m) ? x : [...x, m])), i * 260))
-      content = <NovoCargo on={mods} toggle={toggle} mobile={mobile} hot={done ? undefined : falta[0]} />
-      if (!done) action = falta.length ? { label: 'Liberar módulos', onClick: liberar } : { label: 'Salvar cargo', onClick: save }
+      content = <NovoCargo on={mods} toggle={toggle} mobile={mobile} hot={saved || ptab === 'times' ? undefined : falta[0]} tab={ptab} setTab={pick} hotTimes={saved && !done} />
+      if (!done) action = !saved ? (falta.length ? { label: 'Liberar módulos', onClick: () => { setPtab('cargos'); liberar() } } : { label: 'Salvar cargo', onClick: () => { setPtab('cargos'); save() } }) : { label: 'Ver Times', onClick: () => pick('times') }
       break
     }
     case 6: {

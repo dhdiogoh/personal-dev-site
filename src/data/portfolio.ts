@@ -3,7 +3,7 @@
    Fonte única: public/Diogo_Henrique_Silva_CV.pdf. Ao atualizar o currículo, atualize aqui.
    ========================================================================== */
 
-import type { CaseStudy, Experience, StackGroup } from '../types/site'
+import type { CaseStudy, Experience, StackGroup, StackTool } from '../types/site'
 
 export const cvUrl = '/Diogo_Henrique_Silva_CV.pdf'
 
@@ -12,14 +12,27 @@ export const person = {
   role: 'Engenheiro de IA e Desenvolvedor Full Stack',
   location: 'Belém, Pará, Brasil',
   pitch:
-    'Construo agentes de IA com LLMs e RAG e aplicações full stack em produção, da conversa com o negócio ao deploy.',
+    'Construo agentes de IA e aplicações full stack que rodam em produção, com testes e CI/CD desde o primeiro dia.',
 }
 
-export const about =
-  'Tenho cerca de 2 anos construindo produtos e soluções em produção, da conversa com o negócio ao deploy. ' +
-  'Desenvolvo agentes de IA com LLMs (OpenAI e Anthropic), LangChain, RAG, uso de ferramentas e guardrails, integrados a CRM e WhatsApp, ' +
-  'e aplicações full stack com Node.js, TypeScript, NestJS, React e Next.js sobre PostgreSQL e Redis. ' +
-  'Trabalho de forma IA-first com Claude Code e revisão crítica de todo código gerado, mantendo a qualidade com testes automatizados, code review e CI/CD.'
+export const about = {
+  lead:
+    'Sou desenvolvedor full stack e trabalho com IA aplicada a produto. Há cerca de 2 anos pego problemas reais de negócio e transformo em software que as pessoas usam todo dia.',
+  highlights: [
+    {
+      title: 'IA em produção',
+      text: '5 agentes com RAG e guardrails atendendo leads no WhatsApp, integrados ao CRM do cliente.',
+    },
+    {
+      title: 'Produtos completos',
+      text: 'Um marketplace com Pix, split e custódia e um SaaS multi-tenant que substituiu o ClickUp de uma agência.',
+    },
+    {
+      title: 'IA no meu código',
+      text: 'Desenvolvo com Claude Code, reviso tudo o que é gerado e mantenho testes, code review e CI/CD.',
+    },
+  ],
+}
 
 export const experience: Experience[] = [
   {
@@ -29,9 +42,10 @@ export const experience: Experience[] = [
     bullets: [
       'Desenvolvi para a Link Church um sistema de fila com WhatsApp para atendimentos em evento: cadastro por QR Code, painel em tempo real para o coordenador e avisos automáticos pela WhatsApp Cloud API oficial.',
       'Resultado: em 2 dias, 101 inscritos, 84% de comparecimento e 97% de aprovação do formato.',
+      'Construí o Simplou, SaaS de gestão financeira com assinatura: lucro real por produto, cobrança via Stripe, RLS no PostgreSQL e login com OTP. Em produção com usuários pagantes.',
       'Entreguei o e-commerce da Nutriamazon na Nuvemshop.',
     ],
-    tags: ['React', 'TypeScript', 'Supabase', 'WhatsApp Cloud API', 'Nuvemshop'],
+    tags: ['React', 'TypeScript', 'Supabase', 'Stripe', 'WhatsApp Cloud API', 'Nuvemshop'],
   },
   {
     company: 'Bermax',
@@ -61,20 +75,20 @@ export const caseStudies: CaseStudy[] = [
   {
     name: 'Agentes de IA no WhatsApp',
     context: '5 agentes com RAG em produção · Bermax',
-    problem: 'O atendimento comercial era manual e os leads chegavam ao time de vendas sem nenhuma triagem.',
+    problem: 'Atendimento comercial manual, com leads chegando ao time de vendas sem nenhuma triagem.',
     built:
-      '5 agentes especializados com uso de ferramentas, RAG sobre documentos vetorizados, guardrails contra prompt injection, mascaramento de PII e LLM como juiz. Um container por agente, Redis como fila de mensagens e integração ao CRM via API.',
+      '5 agentes com RAG, guardrails e mascaramento de PII, um container por agente, fila no Redis e integração ao CRM.',
     stack: ['Python', 'LangChain', 'APIs de LLM', 'RAG', 'Redis', 'CRM Kommo API', 'Docker'],
     result: 'Triagem e transferência automática de leads qualificados para o time comercial, aumentando as vendas.',
     demo: 'whatsapp',
   },
   {
     name: 'Fila de atendimento com WhatsApp',
-    context: 'Evento da Link Church · cadastro, chamada e avaliação',
+    context: 'Evento da Link Church · Freelancer',
     problem:
-      'Em um evento com muita gente querendo ser atendida, era preciso organizar a ordem sem fila física e avisar cada pessoa na hora certa.',
+      'Evento lotado: era preciso organizar a ordem sem fila física e avisar cada pessoa na hora certa.',
     built:
-      'Cadastro por QR Code, confirmação e chamada de vez pelo WhatsApp e painel do coordenador com semáforo de tempo (0 a 5, 5 a 10 e mais de 10 minutos), check-in e avaliação ao final. Supabase com Postgres, Auth, Realtime, Edge Functions e Database Webhooks, e WhatsApp Cloud API oficial da Meta com templates Utility e envio em lote respeitando o rate limit. Feito com Claude Code.',
+      'Cadastro por QR Code, chamada de vez pelo WhatsApp oficial e painel em tempo real para o coordenador, com Supabase.',
     stack: ['React', 'Vite', 'TypeScript', 'Supabase (PostgreSQL)', 'Edge Functions', 'WhatsApp Cloud API', 'Claude Code'],
     result: '101 inscritos em 2 dias, 85 atendidos (84% de comparecimento) e 97% de aprovação do formato.',
     demo: 'fila',
@@ -83,21 +97,20 @@ export const caseStudies: CaseStudy[] = [
     name: 'QueroExtra',
     context: 'Marketplace com Pix, split e custódia',
     problem:
-      'Freelancers de foodservice não tinham garantia de receber, e as empresas não tinham um jeito confiável de contratar mão de obra para eventos.',
+      'Freelancers de foodservice sem garantia de receber e empresas sem um jeito confiável de contratar.',
     built:
-      'Responsável técnico da arquitetura ao deploy, com desenvolvimento IA-first visível no repositório (.claude e CLAUDE.md com contexto e padrões). Fluxo financeiro com Pix, split e custódia e idempotência nos webhooks.',
+      'Responsável técnico da arquitetura ao deploy, com fluxo de Pix, split e custódia e idempotência nos webhooks.',
     stack: ['React', 'Node.js', 'TypeScript', 'Supabase (PostgreSQL)', 'OAuth2/JWT', 'Pix', 'Playwright', 'Claude Code'],
     result: 'Pagamento garantido para freelancers e empresas, com saque no mesmo dia do evento.',
     demo: 'queroextra',
-    link: { label: 'Ver repositório no GitHub', href: 'https://github.com/BermaxCulture/queroextra-app' },
   },
   {
     name: 'Clunk',
     context: 'Plataforma SaaS multi-tenant · Bermax',
     problem:
-      'A agência gerenciava projetos e clientes no ClickUp, sem controle de permissão por módulo nem isolamento entre clientes.',
+      'A agência gerenciava tudo no ClickUp, sem permissão por módulo nem isolamento entre clientes.',
     built:
-      'Front a partir de design system próprio e back com permissões por módulo e isolamento de dados em três camadas (tenant_id em todas as tabelas, RLS no PostgreSQL e Edge Functions validando permissões), com testes garantindo que nenhum usuário acesse dados de outro sem permissão. Cobrança via Stripe e testes no CI/CD.',
+      'SaaS multi-tenant com isolamento em três camadas (tenant_id, RLS e Edge Functions), Stripe e testes no CI/CD.',
     stack: ['Next.js', 'React', 'TypeScript', 'React Query', 'shadcn/ui', 'PostgreSQL', 'Supabase', 'Stripe', 'Jest', 'Playwright'],
     result: 'Substituiu o ClickUp na gestão interna e de clientes da agência.',
     demo: 'clunk',
@@ -106,50 +119,71 @@ export const caseStudies: CaseStudy[] = [
     name: 'Profundo',
     context: 'Site institucional · Sushi Ruy Barbosa',
     problem:
-      'O restaurante precisava de um site que levasse para o digital a mesma identidade que o cliente encontra na casa física.',
+      'O restaurante queria levar para o digital a mesma identidade que o cliente encontra na casa.',
     built:
-      'Site de uma página em que o scroll é um mergulho: pré-loader, vídeo em loop com crossfade, frase que se forma palavra por palavra, carrosséis com fotos reais e cardápio ao vivo em modal. As ilustrações seguem a estampa do uniforme da equipe.',
+      'Landing page em que o scroll é um mergulho: vídeo em loop, animações e cardápio ao vivo em modal.',
     stack: ['React', 'Vite', 'GSAP', 'Lenis', 'Three.js', 'Tailwind CSS', 'Vercel'],
-    result: 'Entregue e no ar.',
+    result: 'Landing page funcional no ar, que leva a identidade da casa para o digital e destaca o espaço do restaurante.',
     demo: 'profundo',
   },
   {
     name: 'NodePY',
-    context: 'Automação de workflows em nuvem · Venda ERP',
+    context: 'Automação de workflows · Venda ERP',
     problem: 'Os parceiros da Venda ERP precisavam automatizar processos dentro dos próprios ERPs.',
     built:
-      'Plataforma em nuvem de automação de workflows, com evolução da arquitetura de monolito para Angular e Flask com microsserviços em Docker.',
+      'Plataforma em nuvem de workflows em Python, migrada de monolito para Angular e Flask com microsserviços.',
     stack: ['Python', 'Flask', 'MongoDB', 'Angular', 'Docker'],
     result: 'Usado pelos parceiros da Venda ERP para automatizar processos nos próprios ERPs.',
     demo: 'nodepy',
   },
 ]
 
+// Ferramentas principais, com logo. Ícones do simple-icons (CDN, versão fixa).
+export const stackMain: StackTool[] = [
+  { name: 'Python', icon: 'python' },
+  { name: 'TypeScript', icon: 'typescript' },
+  { name: 'Node.js', icon: 'nodedotjs' },
+  { name: 'NestJS', icon: 'nestjs', note: 'em estudo' },
+  { name: 'React', icon: 'react' },
+  { name: 'Next.js', icon: 'nextdotjs' },
+  { name: 'Flask', icon: 'flask' },
+  { name: 'LangChain', icon: 'langchain' },
+  { name: 'OpenAI', icon: 'openai' },
+  { name: 'Anthropic', icon: 'anthropic' },
+  { name: 'Claude Code', icon: 'claude' },
+  { name: 'PostgreSQL', icon: 'postgresql' },
+  { name: 'Supabase', icon: 'supabase' },
+  { name: 'Redis', icon: 'redis' },
+  { name: 'MongoDB', icon: 'mongodb' },
+  { name: 'Docker', icon: 'docker' },
+  { name: 'Google Cloud', icon: 'googlecloud' },
+  { name: 'GitHub Actions', icon: 'githubactions' },
+  { name: 'Tailwind CSS', icon: 'tailwindcss' },
+  { name: 'Jira', icon: 'jira' },
+  { name: 'AWS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg', note: 'acadêmico' },
+]
+
+// O resto do dia a dia, em menos destaque.
 export const stackGroups: StackGroup[] = [
   {
     title: 'IA e LLMs',
-    items: ['APIs da OpenAI', 'APIs da Anthropic', 'LangChain', 'Agentes com uso de ferramentas', 'RAG', 'Embeddings', 'Pinecone', 'Supabase pgvector', 'Engenharia de prompt', 'Guardrails', 'Mascaramento de PII', 'LLM como juiz', 'MCP'],
+    items: ['Agentes com ferramentas', 'RAG', 'Embeddings', 'Pinecone', 'pgvector', 'Engenharia de prompt', 'Guardrails', 'Mascaramento de PII', 'LLM como juiz', 'MCP'],
   },
   {
     title: 'Back-end',
-    items: ['Node.js', 'TypeScript', 'NestJS', 'Python', 'Flask', 'APIs REST', 'Swagger/OpenAPI', 'Postman', 'Webhooks com idempotência', 'OAuth2/JWT', 'Microsserviços', 'Filas com Redis'],
+    items: ['APIs REST', 'Swagger/OpenAPI', 'Postman', 'Webhooks com idempotência', 'OAuth2/JWT', 'Microsserviços', 'Filas com Redis'],
   },
   {
     title: 'Front-end',
-    items: ['React', 'Next.js', 'React Query', 'Context API', 'Tailwind CSS', 'shadcn/ui', 'Design system e biblioteca de componentes'],
+    items: ['React Query', 'Context API', 'shadcn/ui', 'Design system'],
   },
   {
-    title: 'Dados',
-    items: ['PostgreSQL', 'SQL', 'MongoDB', 'Redis', 'Supabase'],
+    title: 'Qualidade',
+    items: ['Jest', 'Playwright', 'Code review', 'Clean Code', 'SOLID', 'Git'],
   },
   {
-    title: 'Infra',
-    items: ['Docker', 'GCP', 'Git', 'CI/CD com GitHub Actions'],
-    aside: { note: 'Em projeto acadêmico', items: ['AWS (EC2, S3, Lambda)'] },
-  },
-  {
-    title: 'Qualidade e métodos',
-    items: ['Claude Code', 'Jest', 'Playwright', 'Code review', 'Clean Code', 'SOLID', 'n8n', 'Scrum', 'Jira'],
+    title: 'Métodos',
+    items: ['Scrum', 'n8n'],
   },
 ]
 

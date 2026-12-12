@@ -133,3 +133,7 @@
 .preview__inner { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; transform-origin: 0 0; }
 .preview .bar, .preview .pulse { display: none; }
 .preview .stage { padding-bottom: 16px; }
+/* Na capa aparece só o aparelho: sem o painel "por trás" e sem os botões de alternar. */
+.preview aside[class*='_panel_'], .preview .toggle, .preview [class*='_roles_'] { display: none !important; }
+.preview [class*='_split_'] { display: flex !important; justify-content: center; }
+.preview [class*='_split_'] > * { flex: 1 1 auto; }

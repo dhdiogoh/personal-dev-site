@@ -36,10 +36,10 @@ export default function PContact() {
       </div>
       <div className={`wrap ${s.contact}`}>
         <div className={c.contact__intro}>
-          <h2 className={c.contact__title}>
-            bora
+          <h2 className={`${c.contact__title} ${s.contact__title}`}>
+            vamos
             <br />
-            falar?
+            conversar?
           </h2>
           <p className={c.contact__text}>
             Estou aberto a oportunidades como Engenheiro de IA e Desenvolvedor Full Stack. Se o seu time precisa de alguém

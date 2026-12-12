@@ -41,7 +41,7 @@ export default function PProjects() {
         <header className={`section__head ${s.head__row}`}>
           <div>
             <p className="label">Projetos</p>
-            <h2 className="h2">O que eu construí</h2>
+            <h2 className="h2">Projetos em destaque</h2>
           </div>
         </header>
       </div>
@@ -53,7 +53,6 @@ export default function PProjects() {
         className={s.cards}
         onScroll={update}
         aria-label="Projetos"
-        tabIndex={0}
         data-lenis-prevent
       >
         {caseStudies.map((p, i) => (

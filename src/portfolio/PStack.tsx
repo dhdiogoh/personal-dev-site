@@ -1,6 +1,13 @@
 import { stackGroups, stackMain } from '../data/portfolio'
 import { useReveal } from './useReveal'
 import s from './Portfolio.module.css'
+import FloatingLogos, { type FloatLogo } from './FloatingLogos'
+
+const LOGOS: FloatLogo[] = [
+  { icon: 'supabase', x: '2%', y: '10%', size: 52, tone: 'green', rot: -6 },
+  { icon: 'typescript', x: '94%', y: '88%', size: 56, tone: 'sun', rot: 8, mobile: true },
+  { icon: 'python', x: '3%', y: '86%', size: 50, tone: 'ink', rot: 6, mobile: true },
+]
 
 const ICONS = 'https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons'
 
@@ -8,7 +15,8 @@ export default function PStack() {
   const root = useReveal(`.${s.tools}, .${s.more}`)
 
   return (
-    <section ref={root} className="section section--cream" id="stack">
+    <section ref={root} className="fl-host section section--cream" id="stack">
+      <FloatingLogos logos={LOGOS} />
       <div className="wrap">
         <header className="section__head">
           <p className="label">Stack</p>

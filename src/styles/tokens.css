@@ -84,6 +84,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (min-width: 768px) { .section { padding-block: 96px; } }
 @media (min-width: 1024px) { .section { padding-block: 128px; } }
 .section--tight { padding-top: 0 !important; }
+/* Seções com logos flutuantes: o conteúdo fica acima da camada decorativa. */
+.fl-host { position: relative; isolation: isolate; overflow: hidden; }
+.fl-host > .wrap { position: relative; z-index: 1; }
 .section--cream { background: var(--cream); }
 .section--mint { background: var(--mint); color: var(--ink); border-block: var(--line); }
 .section__head { margin-bottom: clamp(40px, 5vw, 72px); }

@@ -159,7 +159,6 @@ export const stackMain: StackTool[] = [
   { name: 'Google Cloud', icon: 'googlecloud' },
   { name: 'GitHub Actions', icon: 'githubactions' },
   { name: 'Tailwind CSS', icon: 'tailwindcss' },
-  { name: 'Jira', icon: 'jira' },
   { name: 'AWS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg', note: 'acadêmico' },
 ]
 
@@ -183,7 +182,7 @@ export const stackGroups: StackGroup[] = [
   },
   {
     title: 'Métodos',
-    items: ['Scrum', 'n8n'],
+    items: ['Scrum', 'Jira', 'n8n'],
   },
 ]
 

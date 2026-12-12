@@ -42,9 +42,10 @@ export const experience: Experience[] = [
     bullets: [
       'Desenvolvi para a Link Church um sistema de fila com WhatsApp para atendimentos em evento: cadastro por QR Code, painel em tempo real para o coordenador e avisos automáticos pela WhatsApp Cloud API oficial.',
       'Resultado: em 2 dias, 101 inscritos, 84% de comparecimento e 97% de aprovação do formato.',
+      'Construí o Simplou, SaaS de gestão financeira com assinatura: lucro real por produto, cobrança via Stripe, RLS no PostgreSQL e login com OTP. Em produção com usuários pagantes.',
       'Entreguei o e-commerce da Nutriamazon na Nuvemshop.',
     ],
-    tags: ['React', 'TypeScript', 'Supabase', 'WhatsApp Cloud API', 'Nuvemshop'],
+    tags: ['React', 'TypeScript', 'Supabase', 'Stripe', 'WhatsApp Cloud API', 'Nuvemshop'],
   },
   {
     company: 'Bermax',

@@ -22,11 +22,19 @@ export default function DemoPreview({ id }: { id: DemoId }) {
     if (!el) return
     const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / W))
     ro.observe(el)
+    // Monta cedo (bem antes de a seção aparecer) e fora do caminho do scroll, para não travar na chegada.
+    let idle = 0
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setVisible(true); io.disconnect() }
-    }, { rootMargin: '200px' })
+      if (!entry.isIntersecting) return
+      io.disconnect()
+      const mount = () => setVisible(true)
+      idle = 'requestIdleCallback' in window ? window.requestIdleCallback(mount, { timeout: 1500 }) : window.setTimeout(mount, 300)
+    }, { rootMargin: '1600px 0px' })
     io.observe(el)
-    return () => { ro.disconnect(); io.disconnect() }
+    return () => {
+      ro.disconnect(); io.disconnect()
+      if (idle) ('cancelIdleCallback' in window ? window.cancelIdleCallback(idle) : window.clearTimeout(idle))
+    }
   }, [])
 
   useEffect(() => {

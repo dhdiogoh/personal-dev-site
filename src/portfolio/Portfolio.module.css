@@ -64,7 +64,7 @@
 .rail { position: relative; }
 .rail::before, .rail::after {
   content: ''; position: absolute; z-index: 1; top: 0; bottom: 28px; width: clamp(48px, 9vw, 140px); pointer-events: none;
-  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); transition: opacity 0.3s var(--ease);
+  transition: opacity 0.3s var(--ease);
 }
 .rail::before { left: 0; background: linear-gradient(to left, rgb(220 239 227 / 0), var(--mint)); -webkit-mask-image: linear-gradient(to left, transparent, #000 70%); mask-image: linear-gradient(to left, transparent, #000 70%); }
 .rail::after { right: 0; background: linear-gradient(to right, rgb(220 239 227 / 0), var(--mint)); -webkit-mask-image: linear-gradient(to right, transparent, #000 70%); mask-image: linear-gradient(to right, transparent, #000 70%); }

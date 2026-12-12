@@ -302,3 +302,13 @@
   .skeleton span { animation: none; }
   .tpl { transition: none; }
 }
+
+/* Novo cargo: permissões por módulo */
+.roleForm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+.roleForm label { display: flex; flex-direction: column; gap: 6px; }
+.appM .roleForm { grid-template-columns: 1fr; }
+.tr5 { grid-template-columns: minmax(0, 1.6fr) 0.8fr 1fr 1fr 1fr; }
+.sw { width: 36px; height: 20px; border-radius: 999px !important; background: var(--g200) !important; transition: background 0.2s; }
+.sw i { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.2); transition: transform 0.2s; }
+.swOn { background: var(--o) !important; }
+.swOn i { transform: translateX(16px); }

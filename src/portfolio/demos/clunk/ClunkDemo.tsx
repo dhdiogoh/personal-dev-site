@@ -1,7 +1,7 @@
 /* ==========================================================================
    ClunkDemo — tour guiado pelo Clunk, SaaS multi-tenant de gestão de agência.
    Telas recriadas a partir do repositório (Produção, Templates, Projetos,
-   Central do Cliente, Senhas, troca de agência e permissões por cargo).
+   Central do Cliente, Senhas, criação de cargo e permissões por módulo).
    Tudo fictício: sem backend, sem cliente real, sem senha real.
    ========================================================================== */
 
@@ -26,8 +26,8 @@ const steps: DemoStep[] = [
   { title: 'Novo projeto', caption: 'Ao criar um projeto, você escolhe o cliente e os processos. O Clunk gera as tarefas sozinho e elas já caem no kanban.' },
   { title: 'Central do Cliente', caption: 'Tudo do cliente fica numa central: dados, projetos, documentos, links, senhas, pautas e diário de bordo.' },
   { title: 'Senhas e Acessos', caption: 'Os acessos do cliente ficam na central, com a senha oculta. Toque no olho para revelar. A senha é fictícia.' },
-  { title: 'Trocar de agência', caption: 'Cada agência só enxerga os próprios dados: tenant_id em todas as tabelas, RLS no PostgreSQL e Edge Functions validando permissões. Troque de agência e veja tudo mudar.' },
-  { title: 'Permissões por cargo', caption: 'Cada cargo tem permissões por módulo. Veja o sistema como um Social Media: Financeiro, Usuários e Configurações ficam bloqueados.' },
+  { title: 'Criar cargo', caption: 'Cada cargo tem permissões por módulo. Crie o cargo Social Media: ligue os módulos que ele acessa e veja o que pode ver, criar e editar em cada um.' },
+  { title: 'Ver como o cargo', caption: 'Agora veja o sistema como um usuário Social Media: só aparecem os módulos liberados no cargo, e Financeiro, Usuários e Configurações ficam bloqueados.' },
 ]
 
 type Nav = 'dashboard' | 'producao' | 'templates' | 'clientes' | 'projetos' | 'financeiro' | 'usuarios' | 'configuracoes'
@@ -641,40 +641,8 @@ function Senhas({ shown, toggle, hot, onCopy }: { shown: boolean[]; toggle: (i: 
 }
 
 /* --------------------------------------------------------------------------
-   Clientes (troca de agência) e Financeiro (permissões)
+   Novo cargo (permissões por módulo) e Financeiro (ver como o cargo)
    -------------------------------------------------------------------------- */
-
-function Clientes({ ag, mobile, loading }: { ag: Agencia; mobile: boolean; loading: boolean }) {
-  const ativos = ag.clientes.filter((c) => c.status === 'Ativo').length
-  const projetos = ag.clientes.reduce((n, c) => n + c.projetos, 0)
-  return (
-    <div className={s.page}>
-      <Crumbs items={['Gestão de Clientes']}>{!mobile && <span className={s.btnPrimary}><Ico name="plus" size={15} />Novo Cliente</span>}</Crumbs>
-      {loading ? (
-        <div className={s.skeleton}>{Array.from({ length: 6 }, (_, i) => <span key={i} />)}</div>
-      ) : (
-        <div key={ag.id} className={s.fade}>
-          <div className={s.stats}>
-            <div className={s.stat}><small>Clientes ativos</small><strong>{ativos}</strong></div>
-            <div className={s.stat}><small>Projetos em andamento</small><strong>{projetos}</strong></div>
-            <div className={s.stat}><small>Agência</small><strong className={s.inline}><span className={s.agency__logo} style={{ background: ag.cor }}>{ag.sigla}</span>{ag.nome}</strong></div>
-          </div>
-          <div className={s.table}>
-            {!mobile && <div className={`${s.tr} ${s.th} ${s.tr4}`}><span>Cliente</span><span>Responsável</span><span>Projetos</span><span>Status</span></div>}
-            {ag.clientes.map((c) => (
-              <div key={c.nome} className={`${s.tr} ${mobile ? s.tr2 : s.tr4}`}>
-                <span className={s.inline}><ClientMark c={c} size={30} /><span><strong>{c.nome}</strong><small className={s.sub}>{c.segmento}</small></span></span>
-                {!mobile && <span className={s.inline}><Avatar p={c.resp} size={24} />{c.resp.nome}</span>}
-                {!mobile && <span className={s.muted}>{c.projetos}</span>}
-                <span><span className={c.status === 'Ativo' ? s.badgeGreen : s.badgeGray}>{c.status}</span></span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  )
-}
 
 const PERMS: { mod: string; nav: Nav; ver: string; criar: string; editar: string }[] = [
   { mod: 'Produção', nav: 'producao', ver: 'Todos', criar: 'Todos', editar: 'Só os próprios' },
@@ -685,6 +653,40 @@ const PERMS: { mod: string; nav: Nav; ver: string; criar: string; editar: string
   { mod: 'Usuários', nav: 'usuarios', ver: 'Nenhum', criar: 'Nenhum', editar: 'Nenhum' },
   { mod: 'Configurações', nav: 'configuracoes', ver: 'Nenhum', criar: 'Nenhum', editar: 'Nenhum' },
 ]
+
+const LIBERAR = PERMS.filter((p) => p.ver !== 'Nenhum').map((p) => p.mod)
+
+function NovoCargo({ on, toggle, mobile, hot }: { on: string[]; toggle: (mod: string) => void; mobile: boolean; hot?: string }) {
+  return (
+    <div className={s.page}>
+      <Crumbs items={['Usuários', 'Cargos', 'Novo cargo']} />
+      <div className={s.roleForm}>
+        <label><small className={s.muted}>Nome do cargo</small><span className={s.input}>Social Media</span></label>
+        {!mobile && <label><small className={s.muted}>Descrição</small><span className={s.input}>Conteúdo e redes dos clientes</span></label>}
+      </div>
+      <div className={s.table}>
+        <div className={`${s.tr} ${s.th} ${mobile ? s.tr2 : s.tr5}`}>
+          <span>Módulo</span><span>Acesso</span>{!mobile && <><span>Ver</span><span>Criar</span><span>Editar</span></>}
+        </div>
+        {PERMS.map((p) => {
+          const ligado = on.includes(p.mod)
+          const vals = [p.ver, p.criar, p.editar]
+          const cls = (v: string) => (!ligado || v === 'Nenhum' ? s.muted : v === 'Todos' ? s.permAll : s.permOwn)
+          return (
+            <div key={p.mod} className={`${s.tr} ${mobile ? s.tr2 : s.tr5} ${ligado ? '' : s.rowOff}`}>
+              <span>
+                <strong>{p.mod}</strong>
+                {mobile && <small className={s.sub}>{ligado ? `Ver: ${p.ver} · Criar: ${p.criar} · Editar: ${p.editar}` : 'Sem acesso'}</small>}
+              </span>
+              <Hot on={hot === p.mod} onClick={() => toggle(p.mod)} className={`${s.sw} ${ligado ? s.swOn : ''}`} label={`Acesso ao módulo ${p.mod}`}><i /></Hot>
+              {!mobile && vals.map((v, i) => <span key={i} className={cls(v)}>{ligado ? v : '—'}</span>)}
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
 
 function Financeiro({ social }: { social: boolean }) {
   if (!social) return (
@@ -733,8 +735,7 @@ function Scene({ ctl, mobile }: { ctl: DemoController; mobile: boolean }) {
   const [proc, setProc] = useState<number | null>(null)
   const [cTab, setCTab] = useState<CTab>(index === 4 ? 'senhas' : 'dados')
   const [shown, setShown] = useState<boolean[]>(() => ACESSOS.map(() => false))
-  const [tenant, setTenant] = useState<Agencia['id']>('aurora')
-  const [loading, setLoading] = useState(false)
+  const [mods, setMods] = useState<string[]>([])
   const [social, setSocial] = useState(false)
   const [toast, setToast] = useState<ReactNode>(null)
   const timers = useRef<number[]>([])
@@ -743,14 +744,12 @@ function Scene({ ctl, mobile }: { ctl: DemoController; mobile: boolean }) {
   const later = (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, reduced() ? 0 : ms)) }
   const notify = (msg: ReactNode) => { setToast(msg); later(() => setToast(null), 3600) }
 
-  const ag = AGENCIAS[tenant]
+  const ag = AGENCIAS.aurora
   let title = 'Produção'
   let nav: Nav = 'producao'
   let content: ReactNode = null
   let overlay: ReactNode = null
   let action: StepAction | undefined
-  let agencyHot = false
-  let onAgency: (() => void) | undefined
   let roleChip: ShellProps['roleChip']
 
   switch (index) {
@@ -804,22 +803,16 @@ function Scene({ ctl, mobile }: { ctl: DemoController; mobile: boolean }) {
       break
     }
     case 5: {
-      title = 'Clientes'; nav = 'clientes'
-      const swap = () => {
-        if (loading) return
-        const next = tenant === 'aurora' ? 'norte' : 'aurora'
-        setLoading(true)
-        later(() => {
-          setTenant(next)
-          setLoading(false)
-          setDone(true)
-          notify(<>Agora em <strong>{AGENCIAS[next].nome}</strong>. Nenhum dado da outra agência aparece aqui.</>)
-        }, 700)
+      title = 'Cargos'; nav = 'usuarios'
+      const toggle = (mod: string) => setMods((m) => (m.includes(mod) ? m.filter((x) => x !== mod) : [...m, mod]))
+      const falta = LIBERAR.filter((m) => !mods.includes(m))
+      const save = () => {
+        setDone(true)
+        notify(<>Cargo <strong>Social Media</strong> criado com {mods.length} módulos liberados.</>)
       }
-      onAgency = swap
-      agencyHot = !done && !loading
-      content = <Clientes ag={ag} mobile={mobile} loading={loading} />
-      if (!done) action = loading ? { label: 'Trocando…', disabled: true } : { label: 'Trocar para Estúdio Norte', onClick: swap }
+      const liberar = () => falta.forEach((m, i) => later(() => setMods((x) => (x.includes(m) ? x : [...x, m])), i * 260))
+      content = <NovoCargo on={mods} toggle={toggle} mobile={mobile} hot={done ? undefined : falta[0]} />
+      if (!done) action = falta.length ? { label: 'Liberar módulos', onClick: liberar } : { label: 'Salvar cargo', onClick: save }
       break
     }
     case 6: {
@@ -838,12 +831,12 @@ function Scene({ ctl, mobile }: { ctl: DemoController; mobile: boolean }) {
         <div className={base.devices}>
           {mobile ? (
             <Phone>
-              <Shell mobile title={title} nav={nav} agencia={ag} agencyHot={agencyHot} onAgency={onAgency} roleChip={roleChip}
+              <Shell mobile title={title} nav={nav} agencia={ag} roleChip={roleChip}
                 locked={social ? CARGOS.social.bloqueados : []} overlay={overlay} toast={toast && <Toast>{toast}</Toast>}>{content}</Shell>
             </Phone>
           ) : (
             <Laptop width={1280} height={800}>
-              <Shell mobile={false} title={title} nav={nav} agencia={ag} agencyHot={agencyHot} onAgency={onAgency} roleChip={roleChip}
+              <Shell mobile={false} title={title} nav={nav} agencia={ag} roleChip={roleChip}
                 locked={social ? CARGOS.social.bloqueados : []} overlay={overlay} toast={toast && <Toast>{toast}</Toast>}>{content}</Shell>
             </Laptop>
           )}
